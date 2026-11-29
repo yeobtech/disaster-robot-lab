@@ -47,17 +47,18 @@ export function createS3Pro(){
  socket(-5.5,-24,['SCL','SDA','V','G','IO12','IO13','IO11','IO10','IO48','IO47']);
  socket(20.1,-24,['IO42','IO41','IO40','IO38','IO21','IO20','','']);
  socket(3.5,24,['NC','V','RST','3V3','V','G','G','VIN']);
- socket(23,24,['IO2','IO3','IO14','IO19','','']);
+ socket(23,24,['IO2','IO3','IO14','IO19','SCL','SDA']);
  socket(22,-7,['G','V','IO20','IO21','IO38','IO40','IO41','IO42']);
- const digital=[12,13,11,10,48,47,42,41,40,38,21,20];
+ const digital=[12,13,11,10,48,47,42,41,40,38,21];
  digital.forEach((number,i)=>{
   const x=-8+i*2.54+(i>=6?1.7:0);
   [-17,-14.46,-11.92].forEach((z,j)=>pin(x,z,[yellow,red,black][j]));
   text('IO'+number,x,-19.5,2.35,1.3,8.65);
  });
  ['S','V','G'].forEach((label,i)=>text(label,-11.1,-17+i*2.54,1.4,1.5));
- socket(29.4,-14.5,['','',''],true);
- [-17,-14.46,-11.92].forEach(z=>pin(32.5,z,0x256f9c));
+ socket(21.64,-14.46,['','',''],true);
+ text('IO20',21.64,-19.5,2.35,1.3,8.65);
+ [-18.27,-15.73,-13.19,-10.65].forEach(z=>pin(30.5,z,0x256f9c));
  // I2C repeats SCL, SDA, V and G across three columns.
  [white(),yellow,red,black].forEach((color,row)=>{
   for(let col=0;col<3;col++)pin(-9+col*2.54,1+row*2.54,color);

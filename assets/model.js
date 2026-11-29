@@ -17,6 +17,7 @@ const dateField = field("date", "기록 날짜", "date", true);
 const titleField = field("title", "제목", "text", true);
 const author = select("author", "기록한 학생", people);
 const evidence = txt("evidence", "검증 증거 · 링크 또는 파일 경로와 관찰 내용");
+const priorVerdict = field("priorVerdict", "이전 양식의 판정", "readonly");
 const schemas = {
   tasks: [
     titleField,
@@ -33,6 +34,9 @@ const schemas = {
     select("status", "업무 상태", taskStates),
     txt("result", "검증 결과"),
     evidence,
+    txt("reviewTest", "검토자가 직접 바꾼 조건 또는 확인한 항목"),
+    txt("reviewObservation", "검토자가 관찰한 값·차이와 완료 기준 비교"),
+    priorVerdict,
     txt("blocked", "막힌 이유와 필요한 도움"),
   ],
   journals: [
@@ -58,12 +62,18 @@ const schemas = {
     txt("actual", "실제 결과"),
     txt("repeat", "재현 방법", true),
     evidence,
+    select("observer", "독립 재시도 학생", ["미정", ...people]),
+    field("trials", "친구가 같은 조건에서 다시 시도한 횟수 (처음 시도 제외)"),
+    field("successes", "그중 성공한 횟수 (실패만 있으면 0)"),
+    txt("retest", "친구의 재시도 기록 · 조건, 관찰값 또는 놓친 지점"),
+    priorVerdict,
     select("status", "검증 상태", [
       "계획",
       "실험 중",
       "검증 대기",
       "재현 확인",
       "재현 실패",
+      "부분 재현",
     ]),
   ],
   explanations: [
@@ -76,6 +86,8 @@ const schemas = {
     txt("implement", "어떻게 구현했나요?", true),
     txt("verify", "어떻게 검증했나요?", true),
     select("peer", "다시 설명할 동료", people),
+    txt("peerPrediction", "친구가 바꿔 볼 조건과 예상"),
+    txt("peerObservation", "친구가 직접 확인한 결과 · 값이나 달라진 점"),
     txt("retell", "동료가 자기 말로 다시 설명한 내용"),
   ],
   files: [
@@ -164,7 +176,7 @@ function localDate() {
 }
 function emptyState() {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     settings: defaults("settings"),
     history: [],
     checks: Array(6).fill(false),
@@ -184,10 +196,19 @@ const sameKeys = (a, b) =>
   plain(a) &&
   Object.keys(a).length === b.length &&
   b.every((k) => Object.hasOwn(a, k));
-function checkRecord(kind, row, withId, legacy = false) {
-  const spec = legacy
-      ? schemas[kind].filter((f) => !["taskId", "handoff"].includes(f.key))
-      : schemas[kind],
+const reviewKeys = {
+  tasks: ["reviewTest", "reviewObservation", "priorVerdict"],
+  experiments: ["observer", "trials", "successes", "retest", "priorVerdict"],
+  explanations: ["peerPrediction", "peerObservation"],
+};
+function peerReviewed(row) {
+  return Boolean(row.retell.trim() && row.peerPrediction.trim() && row.peerObservation.trim());
+}
+function checkRecord(kind, row, withId, version = 3) {
+  const legacy = version === 1;
+  const spec = schemas[kind].filter(f =>
+    !(legacy && ["taskId", "handoff"].includes(f.key)) &&
+    !(version < 3 && reviewKeys[kind]?.includes(f.key))),
     names = spec.map((f) => f.key);
   if (withId) names.push("id");
   if (!sameKeys(row, names))
@@ -236,18 +257,36 @@ function checkRecord(kind, row, withId, legacy = false) {
     throw Error("막힌 이유를 남겨 주세요.");
   if (
     kind === "experiments" &&
-    ["재현 확인", "재현 실패"].includes(row.status) &&
+    ["재현 확인", "재현 실패", "부분 재현"].includes(row.status) &&
     (!row.actual.trim() || !row.evidence.trim())
   )
     throw Error("재현 결과에는 실제 결과와 증거가 필요합니다.");
+  if (version < 3) return;
+  if (kind === "tasks" && row.status === "완료" &&
+      !(row.reviewTest.trim() && row.reviewObservation.trim()))
+    throw Error("완료 전에 검토자가 직접 확인한 항목과 관찰 결과를 남겨 주세요.");
+  if (kind === "experiments" && ["재현 확인", "재현 실패", "부분 재현"].includes(row.status)) {
+    if (row.observer === "미정" || row.observer === row.author || !row.retest.trim())
+      throw Error("처음 기록한 사람과 다른 학생이 같은 조건에서 다시 시도하고 관찰을 적어 주세요.");
+    if (!/^[1-9]\d{0,3}$/.test(row.trials) || !/^(0|[1-9]\d{0,3})$/.test(row.successes) ||
+        Number(row.successes) > Number(row.trials))
+      throw Error("재시도 횟수(1~9999)와 그중 성공 횟수(0~재시도 횟수)를 확인하세요.");
+    const attempts = Number(row.trials);
+    const successes = Number(row.successes);
+    if (attempts === 1 && successes === 1)
+      throw Error("성공 한 번은 검증 대기로 저장하고 같은 조건에서 한 번 더 시도해 주세요.");
+    const verdict = successes === 0 ? "재현 실패" : successes === attempts ? "재현 확인" : "부분 재현";
+    if (row.status !== verdict)
+      throw Error(`친구의 재시도 ${attempts}번 중 ${successes}번 성공했어요. ‘${verdict}’을 선택하세요.`);
+  }
 }
 function validate(x) {
   const legacy = x?.schemaVersion === 1;
   const keys = Object.keys(emptyState()).filter(
     (k) => !legacy || !["settings", "history"].includes(k),
   );
-  if (!sameKeys(x, keys) || ![1, 2].includes(x.schemaVersion))
-    throw Error("이 연구실의 버전 1 또는 2 백업 파일을 선택해 주세요.");
+  if (!sameKeys(x, keys) || ![1, 2, 3].includes(x.schemaVersion))
+    throw Error("이 연구실의 버전 1, 2 또는 3 백업 파일을 선택해 주세요.");
   if (
     !Array.isArray(x.checks) ||
     x.checks.length !== 6 ||
@@ -260,7 +299,7 @@ function validate(x) {
   ]) {
     if (!Array.isArray(x[kind]) || x[kind].length !== count)
       throw Error("단계 또는 역할 개수가 다릅니다.");
-    x[kind].forEach((r) => checkRecord(kind, r, false, legacy));
+    x[kind].forEach((r) => checkRecord(kind, r, false, x.schemaVersion));
   }
   checkRecord("talks", x.talks, false);
   for (const kind of lists) {
@@ -268,7 +307,7 @@ function validate(x) {
       throw Error("목록의 크기 또는 형식이 다릅니다.");
     const ids = new Set();
     for (const r of x[kind]) {
-      checkRecord(kind, r, true, legacy);
+      checkRecord(kind, r, true, x.schemaVersion);
       if (ids.has(r.id)) throw Error("중복된 기록 식별자입니다.");
       ids.add(r.id);
     }
@@ -307,6 +346,21 @@ function validate(x) {
   for (const row of x.explanations) {
     if (row.taskId && !deps.has(row.taskId))
       throw Error("기술 설명에 연결된 업무를 확인해 주세요.");
+  }
+  if (x.schemaVersion === 2) {
+    const migrated = { ...x, schemaVersion: 3 };
+    for (const kind of Object.keys(reviewKeys)) {
+      migrated[kind] = x[kind].map(old => {
+        const row = { ...defaults(kind), ...old };
+        if ((kind === "tasks" && old.status === "완료") ||
+            (kind === "experiments" && ["재현 확인", "재현 실패"].includes(old.status))) {
+          row.priorVerdict = old.status;
+          row.status = "검증 대기";
+        }
+        return row;
+      });
+    }
+    return validate(migrated);
   }
   return x;
 }

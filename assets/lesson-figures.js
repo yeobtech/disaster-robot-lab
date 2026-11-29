@@ -57,49 +57,45 @@ const wheelD = (x, y, r, rot) =>
   ) +
   dot(x, y, 3, paper);
 function jointFigure(s) {
-  const end = [
-    [224, 70],
-    [193, 35],
-    [200, 41],
-  ][s];
-  return (
-    rectD(44, 113, 100, 11, "#799c96") +
-    line(94, 112, 132, 72, mint, 15) +
-    line(132, 72, end[0], end[1], blue, 12) +
-    dot(94, 111, 8, gold) +
-    dot(132, 72, 10, gold) +
-    dot(132, 72, 4, dark) +
-    dot(...end, 5, paper) +
-    (s > 0
-      ? line(132, 72, 224, 70, dim, 2, "4 5") +
-        pathD("M211 69 Q210 47 195 36", gold, 2, "none", "4 4")
-      : "") +
-    (s === 2
-      ? dot(193, 35, 8, "none", gold) + labelD(240, 112, "목표와 관찰", gold)
-      : labelD(221, 115, s ? "목표 위치" : "회전축", gold))
-  );
+  const radius = 83;
+  const tip = degrees => {
+    const radians = degrees * Math.PI / 180;
+    return [132 + radius * Math.cos(radians), 82 - radius * Math.sin(radians)];
+  };
+  const start = tip(0), target = tip(35), end = tip([0, 35, 28][s]);
+  return rectD(44, 123, 100, 9, "#799c96") +
+    line(94, 120, 132, 82, mint, 15) +
+    line(132, 82, ...start, dim, 2, "4 4") +
+    (s ? pathD(`M${start.join(" ")} A${radius} ${radius} 0 0 0 ${target.join(" ")}`, gold, 2, "none", "3 4") : "") +
+    line(132, 82, ...end, blue, 10) + dot(132, 82, 8, gold) + dot(...end, 4, paper) +
+    (s ? dot(...target, 6, "none", gold) + labelD(261, 28, "목표 35°", gold, 13) : "") +
+    (s === 2 ? labelD(268, 58, "관찰 28°", paper, 13) : "") +
+    labelD(244, 96, "시작 0°", dim, 13) + labelD(115, 148, "팔꿈치 축", paper, 13);
 }
 function gripFigure(s) {
   const dx = s === 0 ? 19 : 0,
     lift = s === 2 ? -16 : 0;
   return (
-    line(72, 126, 262, 126, dim, 4) +
+    (s === 2 ? '<g transform="translate(-40 6) scale(.8)">' : "<g>") + line(72, 126, 262, 126, dim, 4) +
     `<g transform="translate(0 ${lift})">` +
     rectD(135, 24, 70, 15, "#80a1a0") +
-    pathD(`M143 38 L${128 - dx} 56 V92`, blue, 10) +
-    pathD(`M197 38 L${212 + dx} 56 V92`, blue, 10) +
-    rectD(135, 69, 70, 52, "#e6ad69", 6) +
+    pathD(`M143 38 L${130 - dx} 56 V92`, blue, 10) +
+    pathD(`M197 38 L${210 + dx} 56 V92`, blue, 10) +
+    rectD(135, 69, 70, 55, "#e6ad69", 6) +
     (s === 1
       ? arrowD(105, 83, 128, 83, mint) + arrowD(234, 83, 212, 83, mint)
       : "") +
     (s === 2
-      ? arrowD(117, 98, 117, 62, mint) +
-        arrowD(223, 98, 223, 62, mint) +
+      ? arrowD(135, 98, 135, 62, mint) +
+        arrowD(205, 98, 205, 62, mint) +
         arrowD(170, 89, 170, 116, dark)
       : "") +
-    "</g>" +
+    "</g></g>" +
+    (s === 2 ? rectD(224, 81, 45, 32, "#e6ad69", 4) + line(202, 115, 289, 115, dim, 4) +
+      pathD("M223 28V62H241 M269 28V62H251",blue,8) +
+      labelD(246, 135, "놓침 · 받침 위", gold, 12) : "") +
     labelD(
-      170,
+      s === 2 ? 100 : 170,
       147,
       ["양쪽 틈", "두 면이 닿음", "마찰 ↑   무게 ↓"][s],
       s === 2 ? mint : paper,

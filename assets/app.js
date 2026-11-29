@@ -87,9 +87,11 @@ function recentHandoffs() {
   const rows = state.journals.filter((r) => r.handoff !== "미정");
   return `<details class="card role-help"><summary>모임별 업무 인계 · ${rows.length}건</summary>${rows.length ? defs([...rows].sort((a, b) => b.date.localeCompare(a.date)).map((r) => [r.date + " · " + r.author + " → " + r.handoff, "직접 한 일 · " + r.work + "\n다음 행동 · " + r.next])) : "<p>연구 일지에 직접 한 일과 다음 행동을 적고 이어받을 사람을 정하세요.</p>"}</details>`;
 }
+const peerFields = ["peerPrediction", "peerObservation", "retell"];
+const peerButton = row => button(`data-peer-review="${escapeText(row.id)}"`, row.peer + " · 동료 재설명");
 function taskExplanations(task) {
   const records = state.explanations.filter((r) => r.taskId === task.id);
-  return `<details><summary>연결된 기술 설명 ${records.length}건</summary>${records.map((r) => `<p>${escapeText(r.title)} · ${r.author} 설명 / ${r.peer} ${r.retell.trim() ? "재설명 기록" : "재설명 대기"}</p>${editBtn("explanations", r.id, "설명 열기")}`).join("")}${button(`data-task-explain="${task.id}"`, "이 업무 설명하기", "secondary small")}</details>`;
+  return `<details><summary>연결된 기술 설명 ${records.length}건</summary>${records.map((r) => `<p>${escapeText(r.title)} · ${r.author} 설명 / ${r.peer} ${peerReviewed(r) ? "재설명 기록" : "재설명 대기"}</p>${editBtn("explanations", r.id, "설명 열기")}${peerButton(r)}`).join("")}${button(`data-task-explain="${task.id}"`, "이 업무 설명하기", "secondary small")}</details>`;
 }
 let route = "home",
   editor = null,
@@ -268,7 +270,7 @@ function recordList(kind, empty) {
         .reverse()
         .map(
           (r) =>
-            `<details class="card"><summary><span><small>${escapeText([r.date, r.author || r.owner, r.status || r.outcome || r.version].filter(Boolean).join(" · "))}</small><strong>${escapeText(r.title)}</strong></span></summary>${defs(schemas[kind].filter((f) => f.key !== "title").map((f) => [f.label, f.type === "taskLink" ? state.tasks.find((task) => task.id === r.taskId)?.title || "연결 안 함" : r[f.key]]))}${editBtn(kind, r.id, "기록 수정")}</details>`,
+            `<details class="card"><summary><span><small>${escapeText([r.date, r.author || r.owner, r.status || r.outcome || r.version].filter(Boolean).join(" · "))}</small><strong>${escapeText(r.title)}</strong></span></summary>${defs(schemas[kind].filter((f) => f.key !== "title" && (f.key !== "priorVerdict" || r.priorVerdict)).map((f) => [f.label, f.type === "taskLink" ? state.tasks.find((task) => task.id === r.taskId)?.title || "연결 안 함" : r[f.key]]))}${editBtn(kind, r.id, "기록 수정")}${kind === "explanations" ? peerButton(r) : ""}</details>`,
         )
         .join("")}</div>`
     : `<div class="empty">${icon("notes")}<p>${empty}</p></div>`;
@@ -302,7 +304,7 @@ function progressLearning() {
   return `<div class="three">${activePeople()
     .map(
       (p) =>
-        `<div class="card"><h3>${p}</h3><p>내 설명 ${state.explanations.filter((r) => r.author === p).length}건 · 동료로서 재설명 ${state.explanations.filter((r) => r.peer === p && r.retell.trim()).length}건</p></div>`,
+        `<div class="card"><h3>${p}</h3><p>내 설명 ${state.explanations.filter((r) => r.author === p).length}건 · 동료로서 재설명 ${state.explanations.filter((r) => r.peer === p && peerReviewed(r)).length}건</p></div>`,
     )
     .join("")}</div>`;
 }
@@ -503,6 +505,8 @@ function editorField(f, r) {
     common = `id="${id}" name="${f.key}" ${f.required ? "required" : ""}`,
     v = escapeText(r[f.key]);
   let input;
+  if (f.type === "readonly")
+    return `<input type="hidden" name="${f.key}" value="${v}">${v ? `<p>이전 양식 판정 · ${v}</p>` : ""}`;
   if (["select", "dependency", "taskLink"].includes(f.type)) {
     const choices =
       f.type === "select"
@@ -525,7 +529,11 @@ function editorField(f, r) {
     input = `<textarea ${common} rows="2" maxlength="5000">${v}</textarea>`;
   else
     input = `<input ${common} type="${f.type}" ${f.type === "number" ? 'min="1" max="9999" step="1"' : 'maxlength="5000"'} value="${v}">`;
-  return `<div class="form-field ${["textarea", "dependency"].includes(f.type) || f.key === "title" ? "full" : ""}"><label for="${id}">${escapeText(f.label)}${f.required ? ' <span aria-hidden="true">*</span>' : ""}</label>${input}</div>`;
+  let section = "";
+  if (f.key === "peerPrediction") section = "먼저 조건 하나를 골라 예상해요. 직접 확인한 다음 원래 설명과 연결해 보세요.";
+  if (f.key === "observer") section = "재현을 확인할 때 친구에게 기기를 넘겨요. 처음과 같은 조건·성공 기준으로 다시 시도해요. 친구가 두 번 이상 모두 성공하면 재현 확인, 성공과 실패가 섞이면 부분 재현, 모두 실패하면 재현 실패예요. 성공 한 번은 검증 대기로 남겨요.";
+  if (f.key === "reviewTest") section = "검토할 친구 차례예요. 완료 기준을 보고 직접 확인한 조건과 관찰을 적어요.";
+  return (section ? `<p class="form-field full note">${section}</p>` : "") + `<div class="form-field ${["textarea", "dependency"].includes(f.type) || f.key === "title" ? "full" : ""}"><label for="${id}">${escapeText(f.label)}${f.required ? ' <span aria-hidden="true">*</span>' : ""}</label>${input}</div>`;
 }
 const editorNames = {
   tasks: "업무",
@@ -538,7 +546,7 @@ const editorNames = {
   talks: "발표 초안",
   settings: "참여 인원과 팀 규칙",
 };
-function openEditor(kind, id, title, preset) {
+function openEditor(kind, id, title, preset, peerMode = false) {
   previousFocus = document.activeElement;
   const isList = lists.includes(kind);
   const fresh = isList && id === undefined;
@@ -556,7 +564,9 @@ function openEditor(kind, id, title, preset) {
     if (title) row.title = title;
     if (preset) Object.assign(row, preset);
   }
-  editor = { kind, id, fresh };
+  editor = { kind, id, fresh, peerMode };
+  const fields = schemas[kind].filter(f => kind !== "explanations" ||
+    peerFields.includes(f.key) === peerMode);
   const context =
     kind === "roles"
       ? people[id] + " · "
@@ -564,7 +574,7 @@ function openEditor(kind, id, title, preset) {
         ? stageNames[id] + " · "
         : "";
   $("fields").innerHTML =
-    `<h2 id="dialog-title">${context}${editorNames[kind]} ${fresh ? "작성" : "편집"}</h2><p class="form-intro">${kind === "explanations" ? "종이 실습이나 아직 확인하지 못한 부분도 그대로 적으세요. 마지막 칸은 설명을 들은 친구가 씁니다. " : " "}별표(*) 항목은 필수입니다.</p><div class="form-grid">${schemas[kind].map((f) => editorField(f, row)).join("")}</div><p class="error" id="form-error" role="alert"></p>${isList && !fresh ? button("data-delete", "이 기록 삭제", "danger small") : ""}`;
+    `<h2 id="dialog-title">${peerMode ? row.peer + " · 동료 재설명" : context + editorNames[kind] + (fresh ? " 작성" : " 편집")}</h2><p class="form-intro">${peerMode ? "아래 세 칸은 설명을 들은 친구가 직접 적어요." : kind === "explanations" ? "내 설명을 저장한 뒤 친구에게 기기를 넘기세요. 기록을 펼쳐 친구 이름 옆의 동료 재설명을 누르세요. 원래 설명이나 담당자가 바뀌면 친구가 다시 확인해요. " : " "}${peerMode ? "" : "별표(*) 항목은 필수입니다."}</p><div class="form-grid">${peerMode ? `<div class="form-field full">${defs([["기술",row.title],["친구가 설명한 원리",row.how],["처음 확인한 방법",row.verify]])}</div>` : ""}${fields.map((f) => editorField(f, row)).join("")}</div><p class="error" id="form-error" role="alert"></p>${isList && !fresh && !peerMode ? button("data-delete", "이 기록 삭제", "danger small") : ""}`;
   $("editor").showModal();
   $("editor").scrollTop = 0;
 }
@@ -582,8 +592,15 @@ $("entry").addEventListener("submit", (e) => {
   if (!editor) return;
   const { kind, id, fresh } = editor;
   const next = updated();
-  const row = Object.fromEntries(new FormData(e.target));
+  const inputs = Object.fromEntries(new FormData(e.target));
+  const original = !fresh && lists.includes(kind) ? state[kind].find(r => r.id === id) : null;
+  const row = { ...(original || defaults(kind)), ...inputs };
   try {
+    if (editor.peerMode && !peerReviewed(row))
+      throw Error("예측, 직접 확인한 결과, 자기 말로 다시 설명한 내용을 모두 적어 주세요.");
+    if (kind === "explanations" && original && !editor.peerMode &&
+        Object.keys(inputs).some(k => inputs[k] !== original[k]))
+      for (const k of peerFields) row[k] = "";
     if (lists.includes(kind)) {
       row.id = fresh ? crypto.randomUUID() : id;
       if (fresh) next[kind].push(row);
@@ -673,6 +690,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button,a,#scrim");
   if (!b) return;
   if (b.matches("[data-new]")) openEditor(b.dataset.new);
+  else if (b.matches("[data-peer-review]")) openEditor("explanations", b.dataset.peerReview, undefined, undefined, true);
   else if (b.matches("[data-edit]")) openEditor(b.dataset.edit, b.dataset.id);
   else if (b.matches("[data-paper]"))
     openEditor("experiments", undefined, "종이 모의 실험 · 가까운 점 찾기", {

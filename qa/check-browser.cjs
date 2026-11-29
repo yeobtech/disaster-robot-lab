@@ -18,7 +18,7 @@ function getPlaywright() {
 
 const origin = new URL(process.argv[2] || 'http://localhost:8765');
 assert(['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname), '로컬 검증용 주소를 입력하세요.');
-const output = path.join(__dirname, 'screenshots');
+const output = process.env.QA_OUTPUT || path.join(__dirname, 'screenshots');
 const summary = [];
 const ok = (message) => { summary.push(message); console.log('PASS', message); };
 const localKey = 'physical-ai-lab.workspace.v1';
@@ -38,7 +38,11 @@ const explanation = {
   title: 'QA · LiDAR의 방향', author: '학생 A', what: '빛으로 물체까지의 거리를 잰다.',
   why: '로봇 주위 공간을 알아야 한다.', how: '각 방향의 거리값을 모은다.',
   implement: '예시값을 종이에 표시했다.', verify: '친구가 같은 그림을 그리는지 보았다.',
-  peer: '학생 B', retell: '거리와 각도를 짝지으면 장애물이 어느 쪽인지 알 수 있다.'
+  peer: '학생 B'
+};
+const peerReview = {
+  peerPrediction: '앞 점을 20cm로 바꾸면 가장 가까워질 것이다.',
+  peerObservation: '종이에 앞 1칸, 오른쪽 2칸이 됐다.', retell: '거리와 각도를 짝지으면 장애물이 어느 쪽인지 알 수 있다.'
 };
 const experiment = {
   title: 'QA · 모의 입력 바꾸기', author: '학생 A', hypothesis: '앞 거리만 짧아지면 표시도 바뀐다.',
@@ -145,6 +149,8 @@ async function studentFlow(page, context) {
   assert.equal((await stored(page)).tasks[0].status, '검증 대기');
   await page.getByRole('button', { name: '업무 보기·수정' }).click();
   await fillRecord(page, { result: '모의 입력과 그림이 일치', evidence: '샘플 수첩 1쪽', status: '완료' });
+  await invalidContains('검토자');
+  await fillRecord(page,{reviewTest:'앞 거리 변경 후 다시 그렸다.',reviewObservation:'앞 한 칸이 가장 짧았다.'});
   await saveRecord(page);
   assert.equal((await stored(page)).tasks[0].status, '완료');
   ok('업무 작성·수정, 동일 주담당/검토자 금지, 결과·증거 없는 완료 차단');
@@ -169,7 +175,12 @@ async function studentFlow(page, context) {
   await fillRecord(page, { peer: '학생 B' });
   await saveRecord(page);
   await page.reload();
-  assert.equal((await stored(page)).explanations[0].retell, explanation.retell);
+  await main.locator("details.card").filter({hasText: explanation.title}).locator(":scope > summary").click();
+  await main.getByRole("button",{name:"학생 B · 동료 재설명"}).click();
+  await fillRecord(page,{retell:"잘 알겠어요."});
+  await invalidContains("예측");
+  await fillRecord(page,peerReview); await saveRecord(page); await page.reload();
+  assert.equal((await stored(page)).explanations[0].retell, peerReview.retell);
   assert.match(await main.innerText(), /동료로서 재설명 1건/);
   ok('학생 A의 기술 설명과 학생 B의 재설명 작성·새로고침 유지');
 
@@ -190,6 +201,14 @@ async function studentFlow(page, context) {
   await fillRecord(page, { ...experiment, evidence: '' });
   await invalidContains('증거');
   await fillRecord(page, { evidence: experiment.evidence });
+  await invalidContains('다른 학생');
+  await fillRecord(page,{observer:'학생 B',trials:'2',successes:'3',retest:'두 번 모두 한 칸'});
+  await invalidContains('횟수');
+  await fillRecord(page,{trials:'1',successes:'1'});
+  await invalidContains('성공 한 번');
+  await fillRecord(page,{trials:'3',successes:'2'});
+  await invalidContains('부분 재현');
+  await fillRecord(page,{trials:'2',successes:'2'});
   await saveRecord(page);
   await page.reload();
   assert.equal((await stored(page)).experiments[0].actual, experiment.actual);
@@ -298,6 +317,8 @@ async function armAndTeamFlow(page,context) {
   const backup=await stored(page);
   assert.equal(backup.settings.size,"4");
   const legacy={...structuredClone(backup),schemaVersion:1,stages:backup.stages.slice(0,7),roles:backup.roles.slice(0,3)};
+  for (const [kind,keys] of Object.entries({tasks:["priorVerdict","reviewTest","reviewObservation"],experiments:["priorVerdict","observer","trials","successes","retest"],explanations:["peerPrediction","peerObservation"]}))
+    for (const row of legacy[kind]) for (const key of keys) delete row[key];
   delete legacy.settings; delete legacy.history;
   for(const r of legacy.explanations)delete r.taskId;
   for(const r of legacy.journals)delete r.handoff;
@@ -314,7 +335,9 @@ async function armAndTeamFlow(page,context) {
   const payload={name:'v1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))};
   await confirmAction(page,true,()=>restore.setInputFiles(payload));await page.getByText('백업을 복원했습니다.',{exact:true}).first().waitFor();
   const migrated=await stored(page);
-  assert.equal(migrated.schemaVersion,2);
+  assert.equal(migrated.schemaVersion,3);
+  assert.equal(migrated.experiments[0].priorVerdict,"재현 확인");
+  assert.equal(migrated.experiments[0].status,"검증 대기");
   assert.deepEqual(migrated.stages.slice(0,7),legacy.stages);
   assert.deepEqual(migrated.roles.slice(0,3),legacy.roles);
   assert.equal(migrated.roles.length,5);assert.equal(migrated.stages.length,9);
@@ -429,9 +452,15 @@ async function illustratedLearning(page,context) {
   for(const card of await cards.all()){
    await card.locator(':scope > summary').click();
    const frames=new Set();
+   const radii=[];
    for(let n=0;n<3;n++){
     await card.locator(`[data-frame="${n}"]`).click();
     assert.equal(await card.locator(`[data-frame="${n}"]`).getAttribute('aria-pressed'),"true");
+    if (await card.getAttribute("id") === "lesson-joint") {
+      const radius = await card.locator(".diagram-paper svg line[stroke-width='10']").evaluate(line => line.getTotalLength());
+      radii.push(radius);
+      assert(Math.max(...radii)-Math.min(...radii)<0.01, "회전 중 축과 손끝 사이 길이 보존");
+    }
     frames.add(await card.locator(".diagram-paper svg").innerHTML());
     assert((await card.locator(".lesson-text p").innerText()).length>=15);
    }
@@ -484,7 +513,7 @@ async function boardAndPolicy(page) {
   assert.match(await board.locator("[data-pin-feedback]").innerText(),/다시 살펴/);
   await board.locator("[data-code-pin]").selectOption("40");
   assert.match(await board.locator("[data-pin-feedback]").innerText(),/서로 맞아요/);
-  await board.locator(".wiring-photo").evaluate(img=>img.decode());
+  assert.match(await board.locator(".wiring-map svg").getAttribute("aria-label"), /GPIO40/);
   await board.locator("details").screenshot({path:path.join(output,"dht-wiring.png")});
   await board.locator("[data-arm-experiment=sensor]").click();
   assert.match(await dialog.locator("[name=conditions]").inputValue(),/DATA는 GPIO40, 코드의 DATA_PIN은 40/);
