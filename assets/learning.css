@@ -1,0 +1,310 @@
+.robot-explorer {
+  border: 1px solid #cfddd4;
+  border-radius: 15px;
+  background: #fff;
+  overflow: hidden;
+}
+.explorer-heading {
+  padding: 16px 20px 13px;
+  border-bottom: 1px solid #dbe5de;
+}
+.explorer-heading h2 {
+  font-size: 20px;
+}
+.explorer-heading p,
+.part-copy p {
+  color: #48615a;
+  margin-top: 4px;
+}
+.explorer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(245px, 1fr);
+}
+.explorer-visual {
+  min-width: 0;
+  background: #153638;
+  color: #f6fcf8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.robot-scene {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 1;
+}
+.robot-scene > svg,
+.robot-scene > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  aspect-ratio: 660/350;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+.robot-scene > svg {
+  cursor: grab;
+  touch-action: none;
+}
+.robot-scene > svg:active {
+  cursor: grabbing;
+}
+.explorer-tools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 9px 10px;
+  background: #102d2e;
+  border-top: 1px solid #34514c;
+  font-size: 14px;
+}
+.explorer-tools[hidden] {
+  display: none;
+}
+.explorer-tools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.explorer-tools input[type="range"] {
+  width: clamp(75px, 9vw, 140px);
+  min-height: 30px;
+  padding: 0;
+  accent-color: #f1b879;
+}
+.explorer-tools button {
+  background: #214343;
+  border: 1px solid #5b7671;
+  border-radius: 6px;
+  color: #f1f9f4;
+  padding: 5px 9px;
+  font-weight: 650;
+}
+.explorer-tools [data-turn] {
+  font-size: 19px;
+  line-height: 1.15;
+}
+.explorer-info {
+  padding: clamp(13px, 2vw, 28px);
+  align-self: center;
+  min-width: 0;
+}
+.part-picker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.part-picker button,
+.step-tabs button {
+  font: inherit;
+  line-height: 1.45;
+  background: #f4f7f4;
+  border: 1px solid #c9d8cf;
+  color: #324e42;
+  border-radius: 7px;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.part-picker button[aria-pressed="true"],
+.step-tabs button[aria-pressed="true"] {
+  background: #20584a;
+  border-color: #20584a;
+  color: white;
+  font-weight: 700;
+}
+.part-copy {
+  margin-top: 15px;
+  border-top: 1px solid #dce6de;
+  padding-top: 12px;
+}
+.part-copy h3 {
+  font-size: 21px;
+}
+.part-lessons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.model-note {
+  font-size: 13px;
+  color: #4b655a;
+  padding: 8px 17px;
+  background: #f4f8f5;
+}
+.illustrated-card {
+  scroll-margin: 12px;
+}
+.term-grid > .illustrated-card {
+  padding: 12px;
+}
+.illustrated-card > summary {
+  gap: 12px;
+}
+.illustrated-card[open] {
+  grid-column: 1/-1;
+}
+.illustrated-card[open] > summary .lesson-mini {
+  display: none;
+}
+.lesson-mini {
+  width: 105px;
+  max-width: 30%;
+  flex: none;
+  background: #153638;
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 51px;
+}
+svg.principle-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+}
+.lesson-mini .principle-figure text {
+  display: none;
+}
+.lesson-intro {
+  padding: 0 6px;
+}
+.lesson-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  margin: 13px 0 9px;
+  background: #f1f6f1;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.diagram-paper {
+  padding: 12px;
+  background-color: #153638;
+  background-image:
+    linear-gradient(#45686128 1px, transparent 1px),
+    linear-gradient(90deg, #45686128 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+}
+.lesson-text {
+  padding: 14px 20px;
+}
+.lesson-text small {
+  font-family: Consolas, monospace;
+  color: #39654c;
+}
+.lesson-text h3 {
+  font-size: 21px;
+}
+.step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.step-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-tabs button span {
+  font-weight: 750;
+}
+.lesson-practice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 15px 2px;
+}
+.lesson-practice h3,
+.supplement summary {
+  font-size: 15px;
+}
+.lesson-practice p {
+  font-size: 15px;
+}
+.supplement {
+  border-top: 1px solid #dae4de;
+  padding: 11px 3px 0;
+}
+.illustrated-card .actions {
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .explorer-body {
+    grid-template-columns: 1fr 1fr;
+  }
+  .explorer-info {
+    padding: 13px;
+  }
+  .explorer-tools {
+    gap: 4px;
+  }
+  .explorer-tools input[type="range"] {
+    width: 82px;
+  }
+}
+@media (max-width: 650px) {
+  .explorer-body,
+  .lesson-reading,
+  .lesson-practice {
+    grid-template-columns: 1fr;
+  }
+  .lesson-text {
+    padding: 11px 13px;
+  }
+  .explorer-info {
+    padding: 15px;
+  }
+  .explorer-heading {
+    padding: 13px 15px;
+  }
+  .robot-scene > svg,
+  .robot-scene > img {
+    max-height: 240px;
+  }
+  .step-tabs button {
+    font-size: 13px;
+    flex: 1 1 84px;
+    padding: 6px 7px;
+  }
+  .diagram-paper {
+    min-height: 132px;
+  }
+  .model-note {
+    padding: 8px 13px;
+  }
+  .lesson-practice {
+    gap: 10px;
+  }
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.illustrated-card button.text-link {
+  background: transparent;
+  cursor: pointer;
+}
+ks-board-lesson { display:block; margin:1rem 0; }
+.board-layout {display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);align-items:start}
+.board-intro {display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.board-intro h2 {margin:.25em 0}
+.board-intro small,.board-intro span {color:#346153}
+.board-layout h3 {margin:.5em 0}
+.board-layout p {line-height:1.65}
+.board-visual {width:100%;aspect-ratio:1.9;background:#f0f5f2;border-radius:10px;overflow:hidden}
+.board-visual :is(img,canvas) {width:100%;height:100%;display:block;object-fit:contain}
+.board-visual [hidden] {display:none}
+.board-tools {display:flex;flex-wrap:wrap;margin-top:.65rem;gap:6px}
+.board-tools button {background:white;border:1px solid #bacdc3;border-radius:6px;padding:.4rem .7rem;color:#244d3c}
+.board-tools button[aria-pressed=true] {color:white;background:#245c47}
+.wiring-photo {display:block;max-width:100%;margin-top:.65rem;border-radius:8px}
+@media(max-width:760px){.board-layout{grid-template-columns:1fr}.board-visual{aspect-ratio:1.55}}

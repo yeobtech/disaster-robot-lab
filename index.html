@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173d3b" />
+    <title>연구실 홈 · Physical AI Lab</title>
+    <link rel="stylesheet" href="assets/learning.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="icon" href="assets/mark.svg" />
+  </head>
+  <body>
+    <a
+      class="skip"
+      href="#main"
+      onclick="document.getElementById('main').focus();return false"
+      >본문으로 이동</a
+    >
+    <aside id="side">
+      <a class="brand" href="#home"
+        ><img src="assets/mark.svg" alt="" /><span
+          >Physical AI Lab<small>로봇 연구 워크스페이스</small></span
+        ></a
+      >
+      <nav id="nav" aria-label="연구실 메뉴"></nav>
+      <div class="team">
+        <span class="avatar" data-icon="users"></span
+        ><span
+          ><b>탐사 로봇 연구팀</b><small id="team-size">학생 4명 · 지도교사 1명</small></span
+        >
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <div class="workspace">
+      <header>
+        <button
+          type="button"
+          class="mobile-menu iconbtn"
+          aria-label="메뉴 열기"
+          aria-controls="side"
+          aria-expanded="false"
+          data-menu
+          data-icon="menu"
+        ></button>
+        <div class="crumb">
+          <span data-icon="panel"></span><span>워크스페이스</span><i>/</i
+          ><b id="crumb">연구실 홈</b>
+        </div>
+        <div class="local"><i></i> 로컬 저장</div>
+      </header>
+      <main tabindex="-1" id="main"></main>
+      <footer>
+        Physical AI Lab <span>·</span> 연구 기록은 이 브라우저에 저장됩니다.
+        <a href="#backup">백업 관리</a>
+      </footer>
+    </div>
+    <dialog id="editor" aria-labelledby="dialog-title">
+      <form id="entry">
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="button" class="secondary" data-close>취소</button
+          ><button class="primary" type="submit">저장</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" id="toast"></div>
+    <script src="assets/icons.js"></script>
+    <script src="assets/curriculum.js"></script>
+    <script src="assets/sources.js"></script>
+    <script src="assets/model.js"></script>
+    <script src="assets/lesson-figures.js"></script>
+    <script src="assets/lessons.js"></script>
+    <script src="assets/robot-explorer.js"></script>
+    <script src="assets/board-lesson.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
