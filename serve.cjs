@@ -16,6 +16,7 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".webp": "image/webp",
+  ".pdf": "application/pdf",
   ".svg": "image/svg+xml",
   ".csv": "text/csv; charset=utf-8",
   ".md": "text/plain; charset=utf-8",
@@ -29,7 +30,7 @@ const server = http.createServer((req, res) => {
       ) || "index.html";
     if (
       !["GET", "HEAD"].includes(req.method) ||
-      !/^(?:index\.html|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(
+      !/^(?:index\.html|github-signup\.html|assets\/github-signup\.pdf|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(
         name,
       )
     ) {

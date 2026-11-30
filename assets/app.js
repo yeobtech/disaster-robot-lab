@@ -192,6 +192,7 @@ function home() {
  <details class="card"><summary>연구팀 모집 안내</summary><p>코딩이 처음이어도 괜찮아요. 설계하고, 만들고, 실패한 이유를 함께 찾을 학생 4~5명 규모로 운영할 예정입니다. 팀명은 가칭이며 대상 학년, 신청 방법과 일정은 지도교사가 확정한 뒤 안내합니다.</p></details>`
   );
 }
+const signupGuide = '<p><a class="text-link" href="github-signup.html">사진으로 따라 하는 학생 GitHub 가입 방법</a></p>';
 function start() {
   return (
     pageTitle(
@@ -202,7 +203,7 @@ function start() {
       "브라우저와 종이, 자, 필기구를 준비하세요. 계정 없이 공용 기기 한 대에서 참여 학생의 가명으로 함께 연습하세요. 체크와 기록은 현재 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다.",
     ) +
     `<div class="section-head"><h2>${icon("flag")}첫 모임 체크리스트</h2>${tag(state.checks.filter(Boolean).length + " / 6 완료", "green")}</div><div class="stack">${LAB_START.map((s, i) => `<article class="card check-card"><label><input type="checkbox" data-check="${i}" ${state.checks[i] ? "checked" : ""}><span>${i + 1}. ${escapeText(s.title)}</span></label><p>${escapeText(s.body)}</p>${i === 3 ? link("experiments/paper", "모의 실험 기록하기", "text-link") : i === 4 ? link("learn", "기술 학습실 열기", "text-link") : ""}</article>`).join("")}</div><div class="actions">${link("tasks", "다음 업무 정하기", "primary")}${link("journals", "연구 일지 쓰기")}</div>` +
-    teamSettings()
+    teamSettings() + signupGuide
   );
 }
 function roadmap(id) {
@@ -352,6 +353,7 @@ function resources() {
       "GitHub 자료실",
       "제작사와 프로젝트의 공식 문서에서 장비, 운영체제, 설치 조건을 확인하세요.",
     ) +
+    signupGuide +
     note(
       "문서 확인과 장비 시험은 별도로 기록합니다. Pi의 AI 가속 환경과 ROS 2 환경을 선택하기 전 각 지원 조건을 대조하세요.",
     ) +

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학생 GitHub 가입 방법 · 재난 탐사 로봇 연구실</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #172c3d; background: #f3f6f8; font: 16px/1.65 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere }
+    main { max-width: 940px; margin: auto; background: #fff; padding: 24px clamp(16px,5vw,58px) 40px }
+    nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: bold }
+    a { color: #095c78; text-underline-offset: .18em }
+    h1 { margin: 28px 0 8px; font-size: clamp(1.75rem,4vw,2.5rem); line-height: 1.25 }
+    p { margin: 6px 0 } aside { padding: 10px 15px; border-left: 4px solid #158292; margin: 18px 0; background: #edf7f7 }
+    ol { list-style: none; margin: 0; padding: 0 }
+    li { display: grid; grid-template-columns: 1.12fr 1fr; gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid #ccd9df }
+    h2 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.5 }
+    h2 span { display: inline-block; color: #fff; background: #145669; border-radius: 50%; text-align: center; width: 1.7em; margin-right: .5em }
+    figure { margin: 0; padding: 9px; border: 1px solid #c8d2d8; border-radius: 8px; text-align: center }
+    img { display: block; max-width: 100%; max-height: 225px; margin: auto; object-fit: contain }
+    footer { margin-top: 16px; color: #405661; font-size: .86rem }
+    @media (max-width: 650px) { li { grid-template-columns: 1fr; gap: 8px } figure { max-width: 100% } }
+    @page { size: A4; margin: 15mm }
+    @media print {
+      body { font-size: 11pt; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      main { max-width: none; padding: 0 } nav { display: none } h1 { font-size: 23pt; margin-top: 0 }
+      .sheet + .sheet { break-before: page } li { grid-template-columns: 1.15fr 1fr; gap: 5mm; padding: 3mm 0; break-inside: avoid }
+      h2 { font-size: 13.5pt } img { max-height: 49mm } footer { font-size: 9pt }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="자료 이동"><a href="./#resources">← GitHub 자료실</a><a href="assets/github-signup.pdf" download>사진 안내서 PDF 받기</a></nav>
+  <section class="sheet" aria-label="가입 화면과 입력 항목">
+    <h1>사진으로 따라 하는 GitHub 가입</h1>
+    <p>로봇 팀에서 쓸 무료 개인 계정을 이메일로 만들어요. 이미 계정이 있으면 8번부터 시작해요.</p>
+    <aside><strong>시작하기 전에</strong><p>연구실과 공개 자료는 가입 전에도 볼 수 있어요. 팀 초대가 필요할 때 가입하세요. GitHub의 최소 가입 연령은 만 13세이며, 거주 지역의 기준이 더 높으면 그 기준을 따라요. 가입해도 되는지 확실하지 않으면 선생님과 먼저 확인해요.</p></aside>
+    <ol>
+      <li><div><h2><span>1</span>가입 화면 열기</h2><p><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 열어요. 로그인 화면이 먼저 보이면 사진 속 <b>Create an account</b>를 눌러요.</p></div>
+        <figure><img src="assets/signup-start.webp" alt="로그인 화면 아래의 Create an account 링크"></figure></li>
+      <li><div><h2><span>2</span>내 이메일 주소 입력하기</h2><p><b>Email</b>에 지금 받은편지함을 열 수 있는 내 주소를 입력해요. 철자를 한 번 더 확인해요. 잠시 뒤 이 주소로 인증 메일이 와요.</p></div>
+        <figure><img src="assets/signup-email.webp" alt="Email 입력칸"></figure></li>
+      <li><div><h2><span>3</span>새 비밀번호 정하기</h2><p><b>Password</b>에 GitHub에서만 쓸 비밀번호를 입력해요. 15자 이상으로 만들거나, 8자 이상에 숫자와 영문 소문자를 모두 넣어요.</p></div>
+        <figure><img src="assets/signup-password.webp" alt="Password 입력칸과 두 가지 길이 조건"></figure></li>
+      <li><div><h2><span>4</span>공개할 사용자 이름 고르기</h2><p><b>Username</b>은 친구들이 GitHub에서 나를 찾는 이름이에요. 예를 들어 <b>rover-mango</b>처럼 실명·학교·학번이 없는 별명을 만들어요. 이미 누가 쓰면 다른 단어를 조합해요. 영문과 숫자를 쓰고, 붙임표(-)는 단어 사이에 하나씩 넣을 수 있어요.</p></div>
+        <figure><img src="assets/signup-username.webp" alt="Username 입력칸과 허용 문자 안내"></figure></li>
+    </ol>
+  </section>
+  <section class="sheet" aria-label="계정 생성과 확인">
+    <ol start="5">
+      <li><div><h2><span>5</span>내가 사는 국가 선택하기</h2><p><b>Your Country/Region</b>을 열어요. 한국에 살면 <b>Korea</b>를 검색해 <b>Korea, South</b>를 골라요. 사진의 United Kingdom은 예시 화면의 선택값이에요.</p></div>
+        <figure><img src="assets/signup-region.webp" alt="Your Country/Region 목록을 여는 화살표와 영국 예시값"></figure></li>
+      <li><div><h2><span>6</span>무료 계정 만들기</h2><p><b>Email preferences</b>는 제품 소식을 받을지 고르는 칸이에요. 비워 둬도 돼요. 약관을 확인한 뒤 <b>Create account</b>를 눌러요. 사람인지 확인하는 문제가 나타나면 화면의 지시를 따라 직접 풀어요.</p></div>
+        <figure><img src="assets/signup-create.webp" alt="선택 사항인 이메일 수신 체크칸과 Create account 버튼"></figure></li>
+      <li><div><h2><span>7</span>받은편지함에서 이메일 인증하기</h2><p>가입 창을 열어 둔 채 새 탭에서 내 메일을 열어요. GitHub가 보낸 코드를 가입 창의 <b>Enter code</b>에 넣고 <b>Continue</b>를 눌러요. 메일이 인증 링크를 안내하면 그 링크를 눌러요. 메일이 안 보이면 스팸함과 주소 철자를 확인하고 <b>Resend the code</b>로 다시 받아요.</p></div>
+        <figure><img src="assets/signup-verify.webp" alt="인증 코드 입력칸, Continue 버튼, 코드 다시 받기 링크"></figure></li>
+      <li><div><h2><span>8</span>로그인하고 내 사용자 이름 확인하기</h2><p>로그인 화면이 뜨면 <b>Username or email address</b>와 <b>Password</b>를 입력하고 <b>Sign in</b>을 눌러요. 로그인한 뒤 오른쪽 위 프로필 메뉴에서 내 사용자 이름을 확인해요. 선생님이 팀원 초대에 쓸 수 있도록 <b>사용자 이름만</b> 알려 주세요. 공용 기기에서는 활동 후 <b>Sign out</b>을 눌러요.</p></div>
+        <figure><img src="assets/signup-login.webp" alt="사용자 이름 또는 이메일, 비밀번호 입력칸과 Sign in 버튼"></figure></li>
+    </ol>
+    <aside><strong>가입이 끝났나요?</strong><p>내 사용자 이름을 찾았으면 준비 끝이에요. 비밀번호와 인증 코드는 친구나 선생님에게 보내지 마세요. 연구실의 실험 기록은 가입 후에도 작성한 브라우저에 저장돼요.</p></aside>
+    <footer><p>공식 도움말 · <a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github">계정 만들기</a> · <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/verifying-your-email-address">이메일 인증</a> · <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#b-account-terms">가입 연령과 약관</a></p>
+      <p>1·8번 사진은 GitHub 로그인 화면을 직접 캡처했습니다. 2~7번 사진은 <a href="https://www.tutorialr.com/workshops/pdf/dotnet-notes-mcp-workshop.pdf#page=10">Tutorialr, .NET Notes MCP 워크숍 9~10쪽</a>의 화면 일부를 잘라 사용했으며, 이 발췌 이미지에도 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>를 적용합니다.</p></footer>
+  </section>
+</main>
+</body>
+</html>
