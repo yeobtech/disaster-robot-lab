@@ -277,6 +277,7 @@ function recordList(kind, empty) {
     : `<div class="empty">${icon("notes")}<p>${empty}</p></div>`;
 }
 function learning(id) {
+  if (id === "jazzy") return jazzyLesson();
   if (id === "controller" && !termFilter) termFilter = "제어와 통신";
   if (id === "policy" && !termFilter) termFilter = "로봇팔 학습";
   if (id === "arm" && !termFilter) termFilter = "로봇팔과 집게";
@@ -286,7 +287,7 @@ function learning(id) {
       "모형에서 부품을 고르고, 그림을 한 장씩 넘기며 작동 원리를 살펴보세요.",
       addBtn("explanations", "기술 설명 작성"),
     ) +
-    '<div class="actions">' + link("learn/controller","우리 보드 · KS5034 살펴보기") + link("learn/policy","우리 팔의 학습 방법 · LeRobot과 ACT") + '</div>' +
+    '<div class="actions">' + link("learn/jazzy","Pi 5 · ROS 2 첫 통신 실험") + link("learn/controller","우리 보드 · KS5034 살펴보기") + link("learn/policy","우리 팔의 학습 방법 · LeRobot과 ACT") + '</div>' +
     (id === "policy" ? policyPlan() : id === "controller" ? "<ks-board-lesson></ks-board-lesson>" : explorerMarkup()) + `<div class="section-head"><h2>${icon("book")}그림으로 배우는 원리</h2><label class="filter">분야 <select id="term-filter">${["전체", ...new Set(LAB_TERMS.map((r) => r.category))].map((t) => `<option ${termFilter === t ? "selected" : ""}>${escapeText(t)}</option>`).join("")}</select></label></div><div class="term-grid">${LAB_TERMS.filter(
       (r) => !termFilter || termFilter === "전체" || r.category === termFilter,
     )
@@ -704,6 +705,7 @@ document.addEventListener("click", (e) => {
       repeat:
         "같은 세 방향과 종이 눈금을 사용하고 매번 가장 가까운 점의 방향을 비교한다.",
     });
+  else if (b.matches("[data-jazzy-record]")) recordJazzy();
   else if (b.matches("[data-arm-experiment]")) {
     const preset = LAB_ARM_EXPERIMENTS[b.dataset.armExperiment];
     const board = b.closest("ks-board-lesson");

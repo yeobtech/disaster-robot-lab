@@ -308,3 +308,12 @@ ks-board-lesson { display:block; margin:1rem 0; }
 .board-tools button[aria-pressed=true] {color:white;background:#245c47}
 .wiring-photo {display:block;max-width:100%;margin-top:.65rem;border-radius:8px}
 @media(max-width:760px){.board-layout{grid-template-columns:1fr}.board-visual{aspect-ratio:1.55}}
+.jazzy-guide {max-width:960px}
+.jazzy-guide .stack {margin-top:1rem}
+.jazzy-guide figure {margin:1rem 0}
+.jazzy-guide figure img {width:auto;max-width:100%;max-height:290px;display:block}
+.jazzy-guide figcaption {font-size:.9rem;color:#415d52}
+.jazzy-guide pre {background:#edf4ef;padding:12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.jazzy-guide label {display:block;margin:.5rem 0}
+.jazzy-guide textarea {display:block;width:100%;margin:.4rem 0}
+.jazzy-guide .card {min-width:0}

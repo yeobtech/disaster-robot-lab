@@ -311,7 +311,7 @@ function lessonCard(r) {
    ["원리", r.principle],
    ["예시", r.example],
  ])}${r.source ? `<a class="text-link" href="${escapeText(r.source)}" target="_blank" rel="noopener noreferrer">${escapeText(r.sourceTitle)}</a>` : ""}</details>
- <div class="actions">${key === "esp" ? link("learn/controller", "KS5034 보드 모형과 DHT11 실험") : ""}${r.experiment ? experimentButton(r.experiment) : ""}${button(`data-term="${escapeText(r.title)}"`, "이 기술 설명하기", "secondary", "pen")}${button(`data-open-lesson="${related}"`, "이어서 보기 · " + topics[related][0], "text-link")}</div></details>`;
+ <div class="actions">${["pi","ros"].includes(key) ? link("learn/jazzy", "Pi 5 첫 통신 실습 열기") : ""}${key === "esp" ? link("learn/controller", "KS5034 보드 모형과 DHT11 실험") : ""}${r.experiment ? experimentButton(r.experiment) : ""}${button(`data-term="${escapeText(r.title)}"`, "이 기술 설명하기", "secondary", "pen")}${button(`data-open-lesson="${related}"`, "이어서 보기 · " + topics[related][0], "text-link")}</div></details>`;
 }
 function revealLesson(key) {
   if (!Object.hasOwn(topics, key)) return;
