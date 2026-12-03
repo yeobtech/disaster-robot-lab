@@ -154,6 +154,9 @@ function metrics() {
     .join("");
 }
 function home() {
+  const classroomUrl = location.hostname.endsWith(".github.io")
+    ? "https://github.com/yeobtech/disaster-robot-lab/tree/main/so101-tabletop#readme"
+    : `http://${location.hostname || "127.0.0.1"}:7860/`;
   const checks = state.checks.filter(Boolean).length;
   const current = stageOrder.find((i) => state.stages[i].status !== "완료");
   return (
@@ -187,7 +190,7 @@ function home() {
      ([to, i, t, d, c]) =>
        `<a class="quick" href="#${to}">${boxIcon(i, c)}<h3>${t}</h3><p>${d}</p></a>`,
    )
-   .join("")}</div>
+   .join("")}<a class="quick" href="${escapeText(classroomUrl)}" target="_blank" rel="noopener">${boxIcon("gear", "mint")}<h3>SO-101 로봇팔 실습</h3><p>로봇팔을 움직여 큐브 네 개를 상자에 넣어요.</p></a></div>
  ${section("gear", "장비와 연구 목표")}<div class="two"><article class="card"><h3>보유 장비</h3><p>Raspberry Pi 5 8GB · AI HAT+ 2 · Keyestudio KS5034 ESP32-S3 Pro N16R8 · YDLIDAR G4와 USB 어댑터 · Bambu Lab P1S</p>${link("resources", "공식 기술 자료 보기", "text-link")}</article><article class="card"><h3>모의 재난 환경에서 탐사하기</h3><p>원격으로 주행하고 멈춘 뒤 팔로 가벼운 물체를 집어요. 환경 측정·거리 스캔·사람 후보 인식도 함께 연구해요. 지도 생성과 자율주행은 이후 도전 목표예요.</p></article></div>
  <details class="card"><summary>연구팀 모집 안내</summary><p>코딩이 처음이어도 괜찮아요. 설계하고, 만들고, 실패한 이유를 함께 찾을 학생 4~5명 규모로 운영할 예정입니다. 팀명은 가칭이며 대상 학년, 신청 방법과 일정은 지도교사가 확정한 뒤 안내합니다.</p></details>`
   );
