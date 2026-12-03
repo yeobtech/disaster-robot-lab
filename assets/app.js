@@ -193,15 +193,24 @@ function home() {
   );
 }
 const signupGuide = '<p><a class="text-link" href="github-signup.html">사진으로 따라 하는 학생 GitHub 가입 방법</a></p>';
+function inspiration() {
+  const examples = [
+    ["SO-101 탁상 로봇팔", "https://lerobot-so101-tabletop-mujoco.hf.space/", "가상 로봇팔의 집게와 물체의 위치를 살펴보세요. 우리 팔이 탐사 현장에서 옮기면 좋을 물건은 무엇인가요?"],
+    ["틱택토를 두는 로봇팔", "https://labs.hashtagrobotics.tr/en/so101-tic-tac-toe", "제작 사례의 사진과 영상을 보세요. 로봇이 말을 잘 집도록 사람이 바꾼 부분을 하나 찾아보세요."],
+    ["LiDAR로 창고 탐색하기", "https://fixtherobot.dev/sensors/lidar-explorer/", "Start를 누르고 W로 조금 이동한 뒤 Space로 멈춰 보세요. 벽이 점으로 보인다면 우리 로봇은 어떤 장애물을 알아챌 수 있을까요?"],
+    ["Microduck 로봇 관찰하기", "https://huggingface.co/spaces/pollen-robotics/microduck-simulator", "작은 로봇의 움직임을 관찰하세요. 우리 로봇이 사람에게 움직임으로 신호를 준다면 어떤 동작이 좋을까요?"],
+  ];
+  return `<section aria-labelledby="idea-heading"><div class="section-head"><h2 id="idea-heading">우리 로봇으로 무엇을 해 볼까?</h2></div><p>첫 5분 동안 각자 끌리는 사례 하나를 골라 보세요. 공용 기기라면 한 명씩 돌아가며 조작하세요. 링크는 새 탭에서 열립니다.</p><div class="two">${examples.map(([name,url,mission]) => `<article class="card"><h3><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a></h3><p>${mission}</p></article>`).join("")}</div><article class="card"><h3>한 사람씩, 내 아이디어 한 문장</h3><p>“나는 ___에서 ___을 도와주는 로봇을 만들고 싶다.” 친구의 생각을 듣고, 이번 주에 종이나 모형으로 시험할 동작을 하나 골라 보세요.</p>${button("data-first-idea","내 아이디어를 연구 일지에 쓰기","secondary","notes")}</article></section>`;
+}
 function start() {
   return (
     pageTitle(
       "처음 시작하기",
-      "첫 모임의 목표는 종이 위에 거리 지도를 그리고 친구에게 설명하는 것입니다.",
+      "로봇 사례에서 내 아이디어를 고른 뒤, 종이 위에 거리 지도를 그리고 친구에게 설명해요.",
     ) +
     note(
       "브라우저와 종이, 자, 필기구를 준비하세요. 계정 없이 공용 기기 한 대에서 참여 학생의 가명으로 함께 연습하세요. 체크와 기록은 현재 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다.",
-    ) +
+    ) + inspiration() +
     `<div class="section-head"><h2>${icon("flag")}첫 모임 체크리스트</h2>${tag(state.checks.filter(Boolean).length + " / 6 완료", "green")}</div><div class="stack">${LAB_START.map((s, i) => `<article class="card check-card"><label><input type="checkbox" data-check="${i}" ${state.checks[i] ? "checked" : ""}><span>${i + 1}. ${escapeText(s.title)}</span></label><p>${escapeText(s.body)}</p>${i === 3 ? link("experiments/paper", "모의 실험 기록하기", "text-link") : i === 4 ? link("learn", "기술 학습실 열기", "text-link") : ""}</article>`).join("")}</div><div class="actions">${link("tasks", "다음 업무 정하기", "primary")}${link("journals", "연구 일지 쓰기")}</div>` +
     teamSettings() + signupGuide
   );
@@ -705,6 +714,7 @@ document.addEventListener("click", (e) => {
       repeat:
         "같은 세 방향과 종이 눈금을 사용하고 매번 가장 가까운 점의 방향을 비교한다.",
     });
+  else if (b.matches("[data-first-idea]")) openEditor("journals", undefined, "처음 만들고 싶은 로봇");
   else if (b.matches("[data-jazzy-record]")) recordJazzy();
   else if (b.matches("[data-arm-experiment]")) {
     const preset = LAB_ARM_EXPERIMENTS[b.dataset.armExperiment];
