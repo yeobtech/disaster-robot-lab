@@ -190,7 +190,8 @@ function home() {
      ([to, i, t, d, c]) =>
        `<a class="quick" href="#${to}">${boxIcon(i, c)}<h3>${t}</h3><p>${d}</p></a>`,
    )
-   .join("")}<a class="quick" href="${escapeText(classroomUrl)}" target="_blank" rel="noopener">${boxIcon("gear", "mint")}<h3>SO-101 로봇팔 실습</h3><p>로봇팔을 움직여 큐브 네 개를 상자에 넣어요.</p></a></div>
+   .join("")}<a class="quick" href="${escapeText(classroomUrl)}" target="_blank" rel="noopener">${boxIcon("gear", "mint")}<h3>SO-101 로봇팔 실습</h3><p>로봇팔을 움직여 큐브 네 개를 상자에 넣어요.</p></a>
+ <a class="quick" href="lidar-explorer/index.html">${boxIcon("scan", "blue")}<h3>라이다 탐사실</h3><p>센서 높이를 바꿔 35 cm 턱이 언제 점으로 나타나는지 확인해요.</p></a></div>
  ${section("gear", "장비와 연구 목표")}<div class="two"><article class="card"><h3>보유 장비</h3><p>Raspberry Pi 5 8GB · AI HAT+ 2 · Keyestudio KS5034 ESP32-S3 Pro N16R8 · YDLIDAR G4와 USB 어댑터 · Bambu Lab P1S</p>${link("resources", "공식 기술 자료 보기", "text-link")}</article><article class="card"><h3>모의 재난 환경에서 탐사하기</h3><p>원격으로 주행하고 멈춘 뒤 팔로 가벼운 물체를 집어요. 환경 측정·거리 스캔·사람 후보 인식도 함께 연구해요. 지도 생성과 자율주행은 이후 도전 목표예요.</p></article></div>
  <details class="card"><summary>연구팀 모집 안내</summary><p>코딩이 처음이어도 괜찮아요. 설계하고, 만들고, 실패한 이유를 함께 찾을 학생 4~5명 규모로 운영할 예정입니다. 팀명은 가칭이며 대상 학년, 신청 방법과 일정은 지도교사가 확정한 뒤 안내합니다.</p></details>`
   );
@@ -200,7 +201,7 @@ function inspiration() {
   const examples = [
     ["SO-101 탁상 로봇팔", "https://lerobot-so101-tabletop-mujoco.hf.space/", "가상 로봇팔의 집게와 물체의 위치를 살펴보세요. 우리 팔이 탐사 현장에서 옮기면 좋을 물건은 무엇인가요?"],
     ["틱택토를 두는 로봇팔", "https://labs.hashtagrobotics.tr/en/so101-tic-tac-toe", "제작 사례의 사진과 영상을 보세요. 로봇이 말을 잘 집도록 사람이 바꾼 부분을 하나 찾아보세요."],
-    ["LiDAR로 창고 탐색하기", "https://fixtherobot.dev/sensors/lidar-explorer/", "Start를 누르고 W로 조금 이동한 뒤 Space로 멈춰 보세요. 벽이 점으로 보인다면 우리 로봇은 어떤 장애물을 알아챌 수 있을까요?"],
+    ["라이다 탐사실에서 창고 탐색하기", "lidar-explorer/index.html", "‘턱 높이 실험’에서 빛 한 줄을 쏴 보세요. 센서를 50 cm에서 25 cm로 낮추면 점이 어디에 찍힐까요?"],
     ["Microduck 로봇 관찰하기", "https://huggingface.co/spaces/pollen-robotics/microduck-simulator", "작은 로봇의 움직임을 관찰하세요. 우리 로봇이 사람에게 움직임으로 신호를 준다면 어떤 동작이 좋을까요?"],
   ];
   return `<section aria-labelledby="idea-heading"><div class="section-head"><h2 id="idea-heading">우리 로봇으로 무엇을 해 볼까?</h2></div><p>첫 5분 동안 각자 끌리는 사례 하나를 골라 보세요. 공용 기기라면 한 명씩 돌아가며 조작하세요. 링크는 새 탭에서 열립니다.</p><div class="two">${examples.map(([name,url,mission]) => `<article class="card"><h3><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a></h3><p>${mission}</p></article>`).join("")}</div><article class="card"><h3>한 사람씩, 내 아이디어 한 문장</h3><p>“나는 ___에서 ___을 도와주는 로봇을 만들고 싶다.” 친구의 생각을 듣고, 이번 주에 종이나 모형으로 시험할 동작을 하나 골라 보세요.</p>${button("data-first-idea","내 아이디어를 연구 일지에 쓰기","secondary","notes")}</article></section>`;

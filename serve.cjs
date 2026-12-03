@@ -25,15 +25,15 @@ const types = {
 };
 const server = http.createServer((req, res) => {
   try {
-    const name =
+    const requested =
       decodeURIComponent(new URL(req.url, "http://localhost").pathname).slice(
         1,
       ) || "index.html";
+    const name = requested === "lidar-explorer/" ? "lidar-explorer/index.html" : requested;
+    const lidarAsset = /^lidar-explorer\/(?:index\.html|app\.js|physics\.js|visuals\.js|style\.css|라이다 탐사실\.html)$/.test(name);
     if (
       !["GET", "HEAD"].includes(req.method) ||
-      !/^(?:index\.html|downloads\/pi5-ros2-jazzy\.(?:pdf|docx)|github-signup\.html|assets\/github-signup\.pdf|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(
-        name,
-      )
+      !(lidarAsset || /^(?:index\.html|downloads\/pi5-ros2-jazzy\.(?:pdf|docx)|github-signup\.html|assets\/github-signup\.pdf|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(name))
     ) {
       res.writeHead(404).end();
       return;

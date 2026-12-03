@@ -968,3 +968,6 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+.hero .range-principle { max-width: 64ch; margin-top: .6rem; padding-top: 0; border: 0; }
+.range-principle p { margin: .6rem 0; }
+.range-principle a { font-size: .84rem; text-decoration: underline; }
