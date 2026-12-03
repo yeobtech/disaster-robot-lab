@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <title>라이다 탐사실 · 로봇 센서랩</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="topinner">
+        <a class="brand" href="#lab"
+          ><i class="brandicon" aria-hidden="true">◉</i>로봇 센서랩</a
+        ><span class="divider"></span>
+        <nav aria-label="주 메뉴">
+          <a class="navsel" href="#lab">탐사실</a
+          ><button id="openNotes">탐구 노트</button
+          ><button id="openGuide">수업 안내</button>
+        </nav>
+        <span class="topmeta">LiDAR Explorer <strong> / </strong> 한국어</span>
+      </div>
+    </header>
+    <main id="lab">
+      <div class="hero">
+        <div>
+          <div class="crumb"><i></i> 로봇공학 <b>/</b> 센서 실험</div>
+          <h1>
+            라이다 탐사실<span class="title-en" lang="en">LiDAR Explorer</span>
+          </h1>
+          <p>
+            창고 로봇을 운전하고, 빛으로 측정한 점에서 주변 사물의 모습을
+            찾아보세요.
+          </p>
+        </div>
+        <div class="heroactions">
+          <button id="run" class="primary">
+            <span aria-hidden="true">▶</span> 스캔 시작</button
+          ><button id="reset" class="standard">처음 위치로</button
+          ><button id="emergency" class="stop" title="스페이스 키">
+            <i></i> 긴급 정지
+          </button>
+        </div>
+      </div>
+      <section class="labgrid" aria-label="창고와 측정 화면">
+        <article class="panel warehouse">
+          <div class="panelhead">
+            <h2><i class="icon cube" aria-hidden="true">⬡</i>3D 창고</h2>
+            <span class="status" id="status">일시 정지</span>
+          </div>
+          <div class="viewport" id="viewport">
+            <canvas
+              id="world"
+              tabindex="0"
+              aria-label="3차원 창고. 드래그로 시점 회전, WASD 또는 방향키로 주행"
+            ></canvas>
+            <div class="viewtabs" aria-label="창고 표시">
+              <button id="viewWorld" aria-pressed="true">창고와 점</button
+              ><button id="viewPoints" aria-pressed="false">측정점만</button>
+            </div>
+            <div class="viewtools">
+              <button id="zoomIn" aria-label="창고 확대">＋</button
+              ><button id="zoomOut" aria-label="창고 축소">−</button
+              ><button id="cameraHome" aria-label="처음 시점" title="처음 시점">
+                ⌂
+              </button>
+            </div>
+            <span class="scenelegend"><i></i> 측정점 <b></b> 레이저</span
+            ><span id="simtime" class="sceneclock">00:00</span>
+          </div>
+          <div class="viewfooter">
+            <div class="drivehelp">
+              <span class="keyhint"
+                ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 주행</span
+              ><span>드래그로 회전 · 휠로 확대</span>
+            </div>
+            <div class="drivepad" aria-label="로봇 주행">
+              <button data-drive="a" aria-label="왼쪽 회전">↶</button
+              ><button data-drive="w" aria-label="전진">▲</button
+              ><button data-drive="s" aria-label="후진">▼</button
+              ><button data-drive="d" aria-label="오른쪽 회전">↷</button>
+            </div>
+          </div>
+        </article>
+        <article class="panel measure">
+          <div class="panelhead">
+            <h2><i class="icon radaricon" aria-hidden="true"></i>거리 측정</h2>
+            <span class="tag">가상 센서</span>
+          </div>
+          <div class="radarwrap">
+            <div class="radarhead">
+              <span id="radartitle">위에서 본 스캔</span
+              ><span id="radarrange">12 m</span>
+            </div>
+            <canvas
+              id="radar"
+              aria-label="로봇 앞쪽이 위인 거리 측정 화면"
+            ></canvas>
+            <div class="radarfoot">
+              <span><i></i> 측정점</span><span id="radaraxis">앞쪽 ↑</span>
+            </div>
+          </div>
+          <div class="plotbuttons">
+            <button id="topPlot" aria-pressed="true">위에서 보기</button
+            ><button id="anglePlot" aria-pressed="false">각도별 거리</button>
+          </div>
+          <div class="metrics">
+            <div>
+              <span>가장 가까운 점</span><strong id="nearest">—</strong>
+            </div>
+            <div><span>이번 스캔의 점</span><strong id="count">—</strong></div>
+          </div>
+        </article>
+      </section>
+      <nav class="sections" aria-label="실험 도구">
+        <button data-tab="sensor" class="selected">센서 조작</button
+        ><button data-tab="height">턱 높이 실험</button
+        ><button data-tab="missions">주행 도전</button>
+      </nav>
+      <section id="sensor" class="toolsection">
+        <div class="twocol">
+          <article class="panel controls">
+            <div class="panelhead">
+              <h2>센서 설정</h2>
+              <span class="minor" id="modeInfo"></span>
+            </div>
+            <div class="bodypad">
+              <div class="settingline">
+                <span class="lbl">스캔 방식</span>
+                <div class="seg">
+                  <button data-mode="2" aria-pressed="true">2D · 한 높이</button
+                  ><button data-mode="3" aria-pressed="false">
+                    3D · 여러 높이
+                  </button>
+                </div>
+              </div>
+              <div class="slide">
+                <label for="heightControl">센서가 달린 높이</label
+                ><output for="heightControl" id="heightVal"></output
+                ><input
+                  id="heightControl"
+                  type="range"
+                  min="15"
+                  max="100"
+                  step="5"
+                  value="50"
+                />
+              </div>
+              <div class="slide">
+                <label for="rangeControl">멀리 볼 수 있는 거리</label
+                ><output for="rangeControl" id="rangeVal"></output
+                ><input
+                  id="rangeControl"
+                  type="range"
+                  min="2"
+                  max="20"
+                  step="1"
+                  value="12"
+                />
+              </div>
+              <details>
+                <summary>더 많은 설정</summary>
+                <div class="extra" id="advanced"></div>
+              </details>
+            </div>
+          </article>
+          <article class="panel controls">
+            <div class="panelhead"><h2>측정점 살펴보기</h2></div>
+            <div class="bodypad">
+              <p class="explain">
+                빛이 물체에 닿은 위치마다 점 하나가 찍힙니다. 이렇게 모은 점을
+                <b>점군</b>이라고 해요.
+              </p>
+              <div class="settingline">
+                <label for="source">표시할 점</label
+                ><select id="source">
+                  <option value="latest">방금 찍은 점</option>
+                  <option value="history">지금까지 모은 점</option>
+                  <option value="filtered">모은 점 간추리기</option>
+                </select>
+              </div>
+              <div class="settingline" id="voxelRow" hidden>
+                <label for="voxel">한 칸의 크기</label
+                ><select id="voxel">
+                  <option value=".2">20 cm</option>
+                  <option value=".4" selected>40 cm</option>
+                  <option value=".8">80 cm</option>
+                </select>
+              </div>
+              <div class="settingline">
+                <label for="rays">레이저 경로 표시</label
+                ><input id="rays" type="checkbox" role="switch" checked />
+              </div>
+              <div class="settingline">
+                <span>화면에 표시한 점</span><strong id="shown">—</strong>
+              </div>
+              <p class="minor" id="beamStats"></p>
+              <button class="plainlink" id="clearCloud">모은 점 비우기</button>
+              <p class="minor">
+                최근 측정점 40,000개까지 모읍니다. 간추리면 같은 칸의 점들을
+                평균 위치 한 점으로 표시해요.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="height" class="toolsection" hidden>
+        <article class="panel">
+          <div class="panelhead">
+            <h2>로봇은 왜 눈앞의 턱을 못 봤을까?</h2>
+            <button id="fixture" class="smallbtn">턱 앞으로 돌아가기</button>
+          </div>
+          <div class="bodypad experiment">
+            <div>
+              <p class="explain">
+                35 cm 턱을 향해 로봇을 고정했습니다. 먼저 예상한 뒤, 같은
+                자리에서 빛이 처음 닿는 곳을 비교하세요.
+              </p>
+              <label class="lbl" for="prediction"
+                >센서가 50 cm일 때 빛이 처음 닿을 곳은?</label
+              ><select id="prediction">
+                <option value="">내 예상 선택</option>
+                <option>35 cm 턱</option>
+                <option>턱 뒤의 벽</option>
+                <option>아무 데도 닿지 않음</option>
+              </select>
+              <div class="presets">
+                <button data-preset="high">2D · 50 cm</button
+                ><button data-preset="low">2D · 25 cm</button
+                ><button data-preset="multi">3D · 50 cm</button>
+              </div>
+              <div class="slide">
+                <label for="aim">빛을 쏘는 방향</label
+                ><output id="aimVal">정면 0°</output
+                ><input
+                  id="aim"
+                  type="range"
+                  min="-30"
+                  max="30"
+                  step="5"
+                  value="0"
+                />
+              </div>
+              <div class="actrow">
+                <button class="primary" id="pulse">빛 한 줄 쏘기</button
+                ><button class="standard" id="record">관찰 기록</button>
+              </div>
+            </div>
+            <div class="sidebox">
+              <h3>옆에서 본 빛의 경로</h3>
+              <canvas
+                id="side"
+                aria-label="센서 높이, 장애물, 빛의 경로 옆모습"
+              ></canvas>
+              <p id="evidence" role="status"></p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="missions" class="toolsection" hidden>
+        <article class="panel">
+          <div class="panelhead">
+            <h2>창고 주행 도전</h2>
+            <span class="minor" id="passed"></span>
+          </div>
+          <div class="bodypad">
+            <div id="missionList"></div>
+            <div class="telemetry" id="telemetry"></div>
+          </div>
+        </article>
+      </section>
+      <footer>
+        <span>로봇 센서랩 · 브라우저 가상 실험</span
+        ><a
+          href="https://fixtherobot.dev/sensors/lidar-explorer/"
+          target="_blank"
+          rel="noopener"
+          >참고한 원본 · FixTheRobot ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="guide">
+      <div class="dialoghead">
+        <div>
+          <span class="eyebrow">45분 탐구 활동</span>
+          <h2>수업 안내</h2>
+        </div>
+        <button class="close" aria-label="닫기">×</button>
+      </div>
+      <div class="dialogbody" id="steps"></div>
+    </dialog>
+    <dialog id="notes">
+      <div class="dialoghead">
+        <div>
+          <span class="eyebrow">이 브라우저에 저장</span>
+          <h2>탐구 노트</h2>
+        </div>
+        <button class="close" aria-label="닫기">×</button>
+      </div>
+      <div class="dialogbody">
+        <h3>내 예상</h3>
+        <p id="notePredict"></p>
+        <h3>관찰 기록</h3>
+        <ol id="records"></ol>
+        <div class="sketchhead">
+          <h3>내가 그린 빛의 길</h3>
+          <button class="smallbtn" id="eraseSketch">그림 지우기</button>
+        </div>
+        <p>센서에서 출발한 빛을 손가락이나 마우스로 그려 보세요.</p>
+        <canvas
+          id="sketch"
+          width="440"
+          height="132"
+          aria-label="50 cm 센서, 35 cm 턱과 벽이 그려진 그림판"
+        ></canvas
+        ><label for="conclusion" class="lbl">내 설명</label>
+        <p class="explain">
+          점이 없는 곳을 빈 공간이라고 판단해도 될까요? 센서와 턱의 높이, 빛이
+          닿은 위치를 근거로 써 보세요.
+        </p>
+        <textarea
+          id="conclusion"
+          rows="4"
+          placeholder="내가 관찰한 것은…"
+        ></textarea>
+        <div class="actrow">
+          <button class="primary" id="downloadNote">노트 내려받기</button
+          ><span id="saveStatus" class="minor" role="status"></span>
+        </div>
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script src="physics.js"></script>
+    <script src="visuals.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
