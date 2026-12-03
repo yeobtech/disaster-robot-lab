@@ -1,0 +1,3065 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <title>라이다 탐사실 · 로봇 센서랩</title>
+    <style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #162740;
+  --muted: #52647a;
+  --blue: #2457d6;
+  --line: #d6dee7;
+  --surface: #fff;
+  --teal: #087568;
+  font:
+    16px/1.55 "Inter",
+    "Pretendard",
+    "Malgun Gothic",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #f3f5f8;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+canvas:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #668dff;
+  outline-offset: 3px;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+[hidden] {
+  display: none !important;
+}
+.top {
+  height: 62px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.topinner,
+main {
+  width: min(1480px, 100%);
+  margin: auto;
+  padding: 0 clamp(16px, 3.1vw, 54px);
+}
+.topinner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.brandicon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #2353ce;
+  border-radius: 8px;
+  color: white;
+  font: 24px monospace;
+}
+.brandicon:after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 2px;
+  background: #fff;
+  left: 15px;
+  top: 13px;
+  transform-origin: left;
+  transform: rotate(-52deg);
+}
+.divider {
+  height: 18px;
+  border-left: 1px solid var(--line);
+}
+nav {
+  display: flex;
+  align-items: center;
+}
+.top nav {
+  height: 100%;
+  gap: 23px;
+}
+.top nav > * {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--muted);
+  padding: 2px 0 0;
+}
+.top .navsel {
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+}
+.topmeta {
+  margin-left: auto;
+  color: #66758a;
+  font:
+    600 0.8rem ui-monospace,
+    monospace;
+}
+.topmeta strong,
+.crumb b {
+  color: #b3beca;
+  margin: 0 5px;
+}
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 29px 0 23px;
+}
+.crumb,
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: var(--teal);
+}
+.crumb i,
+.status:before,
+.radarfoot i,
+.scenelegend i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #36dbc1;
+  margin-right: 5px;
+}
+.crumb i {
+  background: #1e988a;
+}
+.hero h1 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  letter-spacing: -0.075em;
+  line-height: 1.25;
+  margin: 5px 0 5px;
+}
+.title-en {
+  display: inline-block;
+  font:
+    500 clamp(0.85rem, 1.2vw, 1.1rem) ui-monospace,
+    monospace;
+  letter-spacing: -0.045em;
+  color: #526a86;
+  margin-left: 12px;
+}
+.hero p,
+.explain {
+  margin: 0;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.heroactions,
+.actrow,
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.heroactions {
+  flex-shrink: 0;
+}
+.primary,
+.standard,
+.stop,
+.smallbtn,
+.presets button,
+.seg button,
+.plotbuttons button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.primary span {
+  font-size: 0.75rem;
+  margin-right: 3px;
+}
+.stop {
+  color: #ac3927;
+  border-color: #e8b3a8;
+  background: #fffaf9;
+}
+.stop i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 1px;
+  margin-right: 3px;
+}
+.labgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(270px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 3px #23365306;
+}
+.panelhead,
+.dialoghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panelhead {
+  padding: 13px 17px;
+  border-bottom: 1px solid #e7ecf1;
+  min-height: 52px;
+}
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+.panelhead h2 {
+  font-size: 1.03rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  color: #3264c9;
+  font-style: normal;
+}
+.cube {
+  font: 900 22px/0.82 system-ui;
+}
+.radaricon {
+  border: 1.8px solid #3264c9;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(
+    circle,
+    transparent 30%,
+    #3264c9 32% 40%,
+    transparent 42%
+  );
+}
+.radaricon:after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  width: 9px;
+  height: 2px;
+  background: #3264c9;
+  transform: rotate(-48deg);
+  transform-origin: left;
+}
+.status,
+.tag {
+  font-weight: 650;
+  font-size: 0.77rem;
+  background: #f0f3f7;
+  color: #54667a;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.status:before {
+  content: "";
+  background: #8395a8;
+  width: 6px;
+  height: 6px;
+  vertical-align: 2px;
+}
+.status.on {
+  background: #def4ea;
+  color: #117550;
+}
+.status.on:before {
+  background: #18a86e;
+}
+.viewport {
+  height: clamp(300px, 28.6vw, 440px);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: #c4cfd7;
+  margin: 10px 10px 0;
+  border-radius: 6px;
+}
+.viewport canvas,
+.radarwrap canvas,
+.sidebox canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.viewport canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.viewport canvas:active {
+  cursor: grabbing;
+}
+.viewtabs,
+.viewtools,
+.scenelegend,
+.sceneclock {
+  position: absolute;
+  z-index: 1;
+}
+.viewtabs,
+.viewtools {
+  top: 12px;
+  display: flex;
+  background: #ffffffed;
+  color: #273c50;
+  padding: 3px;
+  border: 1px solid #8096a146;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #1f344512;
+}
+.viewtabs {
+  left: 12px;
+}
+.viewtabs button,
+.viewtools button {
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+.viewtabs button[aria-pressed="true"] {
+  background: #263a51;
+  color: white;
+}
+.viewtools {
+  right: 12px;
+}
+.viewtools button {
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 2px 7px;
+}
+.scenelegend,
+.sceneclock {
+  bottom: 10px;
+  background: #213345d9;
+  color: #f3fbff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+}
+.scenelegend {
+  left: 12px;
+}
+.scenelegend b {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: #6ed7ca;
+  vertical-align: middle;
+  margin: 0 4px 0 8px;
+}
+.sceneclock {
+  right: 12px;
+  font-family: ui-monospace, monospace;
+}
+.viewfooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 10px 13px;
+}
+.drivehelp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+.keyhint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+kbd {
+  font:
+    650 0.72rem ui-monospace,
+    monospace;
+  min-width: 19px;
+  text-align: center;
+  border: 1px solid #cdd5de;
+  border-bottom-width: 2px;
+  background: #f7f9fb;
+  border-radius: 4px;
+  padding: 2px;
+}
+.drivepad {
+  display: flex;
+  gap: 3px;
+}
+.drivepad button {
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--line);
+  background: #f6f8fb;
+  color: #415773;
+  border-radius: 5px;
+  touch-action: none;
+  user-select: none;
+}
+.drivepad button:active,
+.drivepad .pressed {
+  background: #d8e5ff;
+  color: var(--blue);
+}
+.measure {
+  display: flex;
+  flex-direction: column;
+}
+.radarwrap {
+  margin: 10px 10px 0;
+  background: #101d2b;
+  color: #b8cdd8;
+  position: relative;
+  border-radius: 6px;
+  flex: 1;
+  min-height: 170px;
+  overflow: hidden;
+}
+.radarwrap canvas {
+  position: absolute;
+  inset: 0;
+}
+.radarhead,
+.radarfoot {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font:
+    500 0.76rem ui-monospace,
+    "Malgun Gothic",
+    monospace;
+}
+.radarhead {
+  top: 10px;
+}
+.radarfoot {
+  bottom: 9px;
+  color: #9cb8c7;
+}
+.radarfoot i {
+  width: 5px;
+  height: 5px;
+}
+.plotbuttons {
+  display: flex;
+  gap: 5px;
+  margin: 8px 12px;
+}
+.plotbuttons button,
+.seg button,
+.presets button,
+.smallbtn {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+}
+.plotbuttons [aria-pressed="true"],
+.seg [aria-pressed="true"],
+.presets [aria-pressed="true"] {
+  color: #204fbd;
+  border-color: #b2c8fa;
+  background: #edf3ff;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #e7ecf1;
+  padding: 9px 15px 12px;
+}
+.metrics > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 17px;
+}
+.metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.metrics strong {
+  font:
+    700 1.35rem/1.3 ui-monospace,
+    monospace;
+  color: #172c48;
+}
+.metrics small {
+  font: 600 0.78rem system-ui;
+  color: #58697e;
+  margin-left: 3px;
+}
+.sections {
+  margin: 20px 0 14px;
+  border-bottom: 1px solid #cbd5e0;
+  gap: 20px;
+}
+.sections button {
+  padding: 8px 2px 10px;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+.sections .selected {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.twocol {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+}
+.bodypad {
+  padding: 15px 19px 18px;
+}
+.minor,
+.settingline,
+.slide,
+.lbl,
+.explain,
+summary {
+  font-size: 0.9rem;
+}
+.minor {
+  color: var(--muted);
+}
+.settingline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lbl,
+.slide label {
+  font-weight: 650;
+}
+.seg,
+.presets {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.slide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 13px 0 8px;
+  gap: 4px 10px;
+}
+.slide output {
+  font:
+    650 0.86rem ui-monospace,
+    "Malgun Gothic",
+    monospace;
+  color: var(--blue);
+}
+input[type="range"] {
+  width: 100%;
+  grid-column: 1/-1;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+details {
+  border-top: 1px solid #e4e9f0;
+  margin-top: 16px;
+  padding-top: 10px;
+}
+summary,
+.plainlink {
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+.extra {
+  margin-top: 10px;
+}
+select,
+textarea {
+  border: 1px solid #c8d3df;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 6px 9px;
+  font-size: 0.88rem;
+}
+.explain {
+  margin: 0 0 15px;
+}
+.plainlink {
+  padding: 0;
+  font-size: 0.84rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.experiment {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+}
+.experiment .lbl {
+  display: block;
+  margin: 0 0 5px;
+}
+.presets {
+  margin: 14px 0;
+}
+.sidebox {
+  padding: 12px;
+  background: #f3f7fa;
+  border: 1px solid #d7e1e9;
+  border-radius: 7px;
+  align-self: start;
+}
+.sidebox h3,
+.dialogbody h3 {
+  font-size: 0.95rem;
+}
+.sidebox canvas {
+  height: 153px;
+}
+.sidebox p {
+  font-size: 0.88rem;
+  margin: 5px 0 0;
+  color: #32546a;
+}
+.mission,
+.step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e4eaf1;
+  padding: 11px 0;
+}
+.mission:first-child,
+.step:first-child {
+  padding-top: 0;
+}
+.mission p,
+.step p,
+.dialogbody p {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.mission b,
+.step b {
+  font-size: 0.95rem;
+}
+.mission small {
+  color: var(--teal);
+  display: block;
+}
+.telemetry {
+  font:
+    500 0.84rem ui-monospace,
+    "Malgun Gothic",
+    monospace;
+  color: var(--muted);
+  padding-top: 12px;
+}
+.step time {
+  font:
+    600 0.82rem ui-monospace,
+    monospace;
+  color: #246567;
+}
+footer {
+  margin: 26px 0 18px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  color: #5b6d82;
+  font-size: 0.82rem;
+}
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+dialog {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 22px 90px #16274038;
+  padding: 0;
+  width: min(95vw, 570px);
+  max-height: 86dvh;
+}
+dialog::backdrop {
+  background: #12223575;
+}
+.dialoghead {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.dialoghead h2 {
+  font-size: 1.4rem;
+}
+.close {
+  font: 1.7rem/1 system-ui;
+}
+.dialogbody {
+  padding: 20px 22px;
+}
+.dialogbody h3:not(:first-child) {
+  margin-top: 16px;
+}
+.dialogbody textarea {
+  width: 100%;
+  margin: 8px 0;
+  resize: vertical;
+}
+.dialogbody ol {
+  padding-left: 20px;
+  font-size: 0.86rem;
+}
+.dialogbody .actrow {
+  margin-top: 4px;
+}
+#notice {
+  pointer-events: none;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #19344c;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  max-width: 92vw;
+  text-align: center;
+  z-index: 9;
+  font-size: 0.9rem;
+}
+#notice.show {
+  opacity: 1;
+}
+@media (min-width: 1450px) {
+  .viewport {
+    height: 420px;
+  }
+}
+@media (max-width: 1000px) {
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    padding: 20px 0 18px;
+  }
+  .viewport {
+    height: 295px;
+  }
+  .topinner,
+  main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .labgrid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+    gap: 10px;
+  }
+  .viewfooter {
+    flex-wrap: wrap;
+  }
+  .top {
+    height: 53px;
+  }
+  .topinner {
+    gap: 16px;
+  }
+  .sections {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 690px) {
+  .topinner,
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .topinner {
+    gap: 12px;
+  }
+  .top nav {
+    gap: 13px;
+  }
+  .topmeta,
+  .divider {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 0.9rem;
+  }
+  .title-en {
+    font-size: 0.8rem;
+  }
+  .labgrid,
+  .twocol,
+  .experiment {
+    grid-template-columns: 1fr;
+  }
+  .viewport {
+    height: clamp(265px, 65vw, 360px);
+  }
+  .radarwrap {
+    height: 215px;
+    flex: auto;
+  }
+  .plotbuttons {
+    margin: 7px 12px;
+  }
+  .panelhead {
+    min-height: 44px;
+    padding: 9px 13px;
+  }
+  .bodypad {
+    padding: 13px;
+  }
+  .viewfooter {
+    padding: 7px 10px;
+  }
+  .sections {
+    gap: 15px;
+  }
+  .sections button {
+    font-size: 0.9rem;
+  }
+  .top nav > * {
+    font-size: 0.82rem;
+  }
+  .top {
+    height: 48px;
+  }
+  .viewtools {
+    right: 7px;
+  }
+  .viewtabs {
+    left: 7px;
+  }
+  .brand {
+    font-size: 0.94rem;
+  }
+  .mission,
+  .step {
+    gap: 6px;
+  }
+  .heroactions > * {
+    padding: 7px 10px;
+  }
+  .drivehelp {
+    gap: 5px;
+  }
+  .scenelegend,
+  .sceneclock {
+    bottom: 7px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+#records img {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  background: #f3f7fa;
+  border: 1px solid #d8e0e7;
+  border-radius: 5px;
+  margin: 4px 0 10px;
+}
+.sketchhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialogbody #sketch {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #d6dfe7;
+  border-radius: 6px;
+  touch-action: none;
+  margin: 7px 0 14px;
+  cursor: crosshair;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+</style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="topinner">
+        <a class="brand" href="#lab"
+          ><i class="brandicon" aria-hidden="true">◉</i>로봇 센서랩</a
+        ><span class="divider"></span>
+        <nav aria-label="주 메뉴">
+          <a class="navsel" href="#lab">탐사실</a
+          ><button id="openNotes">탐구 노트</button
+          ><button id="openGuide">수업 안내</button>
+        </nav>
+        <span class="topmeta">LiDAR Explorer <strong> / </strong> 한국어</span>
+      </div>
+    </header>
+    <main id="lab">
+      <div class="hero">
+        <div>
+          <div class="crumb"><i></i> 로봇공학 <b>/</b> 센서 실험</div>
+          <h1>
+            라이다 탐사실<span class="title-en" lang="en">LiDAR Explorer</span>
+          </h1>
+          <p>
+            창고 로봇을 운전하고, 빛으로 측정한 점에서 주변 사물의 모습을
+            찾아보세요.
+          </p>
+        </div>
+        <div class="heroactions">
+          <button id="run" class="primary">
+            <span aria-hidden="true">▶</span> 스캔 시작</button
+          ><button id="reset" class="standard">처음 위치로</button
+          ><button id="emergency" class="stop" title="스페이스 키">
+            <i></i> 긴급 정지
+          </button>
+        </div>
+      </div>
+      <section class="labgrid" aria-label="창고와 측정 화면">
+        <article class="panel warehouse">
+          <div class="panelhead">
+            <h2><i class="icon cube" aria-hidden="true">⬡</i>3D 창고</h2>
+            <span class="status" id="status">일시 정지</span>
+          </div>
+          <div class="viewport" id="viewport">
+            <canvas
+              id="world"
+              tabindex="0"
+              aria-label="3차원 창고. 드래그로 시점 회전, WASD 또는 방향키로 주행"
+            ></canvas>
+            <div class="viewtabs" aria-label="창고 표시">
+              <button id="viewWorld" aria-pressed="true">창고와 점</button
+              ><button id="viewPoints" aria-pressed="false">측정점만</button>
+            </div>
+            <div class="viewtools">
+              <button id="zoomIn" aria-label="창고 확대">＋</button
+              ><button id="zoomOut" aria-label="창고 축소">−</button
+              ><button id="cameraHome" aria-label="처음 시점" title="처음 시점">
+                ⌂
+              </button>
+            </div>
+            <span class="scenelegend"><i></i> 측정점 <b></b> 레이저</span
+            ><span id="simtime" class="sceneclock">00:00</span>
+          </div>
+          <div class="viewfooter">
+            <div class="drivehelp">
+              <span class="keyhint"
+                ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 주행</span
+              ><span>드래그로 회전 · 휠로 확대</span>
+            </div>
+            <div class="drivepad" aria-label="로봇 주행">
+              <button data-drive="a" aria-label="왼쪽 회전">↶</button
+              ><button data-drive="w" aria-label="전진">▲</button
+              ><button data-drive="s" aria-label="후진">▼</button
+              ><button data-drive="d" aria-label="오른쪽 회전">↷</button>
+            </div>
+          </div>
+        </article>
+        <article class="panel measure">
+          <div class="panelhead">
+            <h2><i class="icon radaricon" aria-hidden="true"></i>거리 측정</h2>
+            <span class="tag">가상 센서</span>
+          </div>
+          <div class="radarwrap">
+            <div class="radarhead">
+              <span id="radartitle">위에서 본 스캔</span
+              ><span id="radarrange">12 m</span>
+            </div>
+            <canvas
+              id="radar"
+              aria-label="로봇 앞쪽이 위인 거리 측정 화면"
+            ></canvas>
+            <div class="radarfoot">
+              <span><i></i> 측정점</span><span id="radaraxis">앞쪽 ↑</span>
+            </div>
+          </div>
+          <div class="plotbuttons">
+            <button id="topPlot" aria-pressed="true">위에서 보기</button
+            ><button id="anglePlot" aria-pressed="false">각도별 거리</button>
+          </div>
+          <div class="metrics">
+            <div>
+              <span>가장 가까운 점</span><strong id="nearest">—</strong>
+            </div>
+            <div><span>이번 스캔의 점</span><strong id="count">—</strong></div>
+          </div>
+        </article>
+      </section>
+      <nav class="sections" aria-label="실험 도구">
+        <button data-tab="sensor" class="selected">센서 조작</button
+        ><button data-tab="height">턱 높이 실험</button
+        ><button data-tab="missions">주행 도전</button>
+      </nav>
+      <section id="sensor" class="toolsection">
+        <div class="twocol">
+          <article class="panel controls">
+            <div class="panelhead">
+              <h2>센서 설정</h2>
+              <span class="minor" id="modeInfo"></span>
+            </div>
+            <div class="bodypad">
+              <div class="settingline">
+                <span class="lbl">스캔 방식</span>
+                <div class="seg">
+                  <button data-mode="2" aria-pressed="true">2D · 한 높이</button
+                  ><button data-mode="3" aria-pressed="false">
+                    3D · 여러 높이
+                  </button>
+                </div>
+              </div>
+              <div class="slide">
+                <label for="heightControl">센서가 달린 높이</label
+                ><output for="heightControl" id="heightVal"></output
+                ><input
+                  id="heightControl"
+                  type="range"
+                  min="15"
+                  max="100"
+                  step="5"
+                  value="50"
+                />
+              </div>
+              <div class="slide">
+                <label for="rangeControl">멀리 볼 수 있는 거리</label
+                ><output for="rangeControl" id="rangeVal"></output
+                ><input
+                  id="rangeControl"
+                  type="range"
+                  min="2"
+                  max="20"
+                  step="1"
+                  value="12"
+                />
+              </div>
+              <details>
+                <summary>더 많은 설정</summary>
+                <div class="extra" id="advanced"></div>
+              </details>
+            </div>
+          </article>
+          <article class="panel controls">
+            <div class="panelhead"><h2>측정점 살펴보기</h2></div>
+            <div class="bodypad">
+              <p class="explain">
+                빛이 물체에 닿은 위치마다 점 하나가 찍힙니다. 이렇게 모은 점을
+                <b>점군</b>이라고 해요.
+              </p>
+              <div class="settingline">
+                <label for="source">표시할 점</label
+                ><select id="source">
+                  <option value="latest">방금 찍은 점</option>
+                  <option value="history">지금까지 모은 점</option>
+                  <option value="filtered">모은 점 간추리기</option>
+                </select>
+              </div>
+              <div class="settingline" id="voxelRow" hidden>
+                <label for="voxel">한 칸의 크기</label
+                ><select id="voxel">
+                  <option value=".2">20 cm</option>
+                  <option value=".4" selected>40 cm</option>
+                  <option value=".8">80 cm</option>
+                </select>
+              </div>
+              <div class="settingline">
+                <label for="rays">레이저 경로 표시</label
+                ><input id="rays" type="checkbox" role="switch" checked />
+              </div>
+              <div class="settingline">
+                <span>화면에 표시한 점</span><strong id="shown">—</strong>
+              </div>
+              <p class="minor" id="beamStats"></p>
+              <button class="plainlink" id="clearCloud">모은 점 비우기</button>
+              <p class="minor">
+                최근 측정점 40,000개까지 모읍니다. 간추리면 같은 칸의 점들을
+                평균 위치 한 점으로 표시해요.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="height" class="toolsection" hidden>
+        <article class="panel">
+          <div class="panelhead">
+            <h2>로봇은 왜 눈앞의 턱을 못 봤을까?</h2>
+            <button id="fixture" class="smallbtn">턱 앞으로 돌아가기</button>
+          </div>
+          <div class="bodypad experiment">
+            <div>
+              <p class="explain">
+                35 cm 턱을 향해 로봇을 고정했습니다. 먼저 예상한 뒤, 같은
+                자리에서 빛이 처음 닿는 곳을 비교하세요.
+              </p>
+              <label class="lbl" for="prediction"
+                >센서가 50 cm일 때 빛이 처음 닿을 곳은?</label
+              ><select id="prediction">
+                <option value="">내 예상 선택</option>
+                <option>35 cm 턱</option>
+                <option>턱 뒤의 벽</option>
+                <option>아무 데도 닿지 않음</option>
+              </select>
+              <div class="presets">
+                <button data-preset="high">2D · 50 cm</button
+                ><button data-preset="low">2D · 25 cm</button
+                ><button data-preset="multi">3D · 50 cm</button>
+              </div>
+              <div class="slide">
+                <label for="aim">빛을 쏘는 방향</label
+                ><output id="aimVal">정면 0°</output
+                ><input
+                  id="aim"
+                  type="range"
+                  min="-30"
+                  max="30"
+                  step="5"
+                  value="0"
+                />
+              </div>
+              <div class="actrow">
+                <button class="primary" id="pulse">빛 한 줄 쏘기</button
+                ><button class="standard" id="record">관찰 기록</button>
+              </div>
+            </div>
+            <div class="sidebox">
+              <h3>옆에서 본 빛의 경로</h3>
+              <canvas
+                id="side"
+                aria-label="센서 높이, 장애물, 빛의 경로 옆모습"
+              ></canvas>
+              <p id="evidence" role="status"></p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="missions" class="toolsection" hidden>
+        <article class="panel">
+          <div class="panelhead">
+            <h2>창고 주행 도전</h2>
+            <span class="minor" id="passed"></span>
+          </div>
+          <div class="bodypad">
+            <div id="missionList"></div>
+            <div class="telemetry" id="telemetry"></div>
+          </div>
+        </article>
+      </section>
+      <footer>
+        <span>로봇 센서랩 · 브라우저 가상 실험</span
+        ><a
+          href="https://fixtherobot.dev/sensors/lidar-explorer/"
+          target="_blank"
+          rel="noopener"
+          >참고한 원본 · FixTheRobot ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="guide">
+      <div class="dialoghead">
+        <div>
+          <span class="eyebrow">45분 탐구 활동</span>
+          <h2>수업 안내</h2>
+        </div>
+        <button class="close" aria-label="닫기">×</button>
+      </div>
+      <div class="dialogbody" id="steps"></div>
+    </dialog>
+    <dialog id="notes">
+      <div class="dialoghead">
+        <div>
+          <span class="eyebrow">이 브라우저에 저장</span>
+          <h2>탐구 노트</h2>
+        </div>
+        <button class="close" aria-label="닫기">×</button>
+      </div>
+      <div class="dialogbody">
+        <h3>내 예상</h3>
+        <p id="notePredict"></p>
+        <h3>관찰 기록</h3>
+        <ol id="records"></ol>
+        <div class="sketchhead">
+          <h3>내가 그린 빛의 길</h3>
+          <button class="smallbtn" id="eraseSketch">그림 지우기</button>
+        </div>
+        <p>센서에서 출발한 빛을 손가락이나 마우스로 그려 보세요.</p>
+        <canvas
+          id="sketch"
+          width="440"
+          height="132"
+          aria-label="50 cm 센서, 35 cm 턱과 벽이 그려진 그림판"
+        ></canvas
+        ><label for="conclusion" class="lbl">내 설명</label>
+        <p class="explain">
+          점이 없는 곳을 빈 공간이라고 판단해도 될까요? 센서와 턱의 높이, 빛이
+          닿은 위치를 근거로 써 보세요.
+        </p>
+        <textarea
+          id="conclusion"
+          rows="4"
+          placeholder="내가 관찰한 것은…"
+        ></textarea>
+        <div class="actrow">
+          <button class="primary" id="downloadNote">노트 내려받기</button
+          ><span id="saveStatus" class="minor" role="status"></span>
+        </div>
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script>
+"use strict";
+// Distances are metres. The floor uses x and z, with y measured upwards.
+const Lab = (() => {
+  const shapes = [],
+    solids = [],
+    roundIds = new Set();
+  const start = { x: 0, z: -0.85, yaw: 0 };
+  const rad = (degrees) => (degrees * Math.PI) / 180;
+  const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
+  function box(id, x, z, w, d, b, t, color, opts = {}) {
+    const s = { type: "box", id, x, z, w, d, b, t, color, ...opts };
+    shapes.push(s);
+    if (opts.sense !== false) solids.push(s);
+    return s;
+  }
+  function cylinder(id, x, z, r, b, t, color, opts = {}) {
+    const s = { type: "cylinder", id, x, z, r, b, t, color, ...opts };
+    shapes.push(s);
+    if (opts.sense !== false) solids.push(s);
+    return s;
+  }
+  // The same structural surfaces serve the renderer and laser intersections.
+  box("벽", 0, 6.05, 16.2, 0.1, 0, 2.7, "#9da9af", { wall: "north" });
+  box("벽", 0, -6.05, 16.2, 0.1, 0, 2.7, "#9da9af", { wall: "south" });
+  box("벽", -8.05, 0, 0.1, 12.2, 0, 2.7, "#abb6b9", { wall: "west" });
+  box("벽", 8.05, 0, 0.1, 12.2, 0, 2.7, "#abb6b9", { wall: "east" });
+  box("턱", 0, 1.98, 2.6, 0.3, 0, 0.35, "#e99539", { hazard: true });
+  const leftLane = -5.55;
+  [-0.6, 0.6].forEach((dx) =>
+    box("통로 벽", leftLane + dx, -0.15, 0.2, 3.4, 0, 0.98, "#8ba5b6"),
+  );
+  function crate(x, z, w, d, b, h, color = "#bd8f61") {
+    return box("상자", x, z, w, d, b, b + h, color, { carton: true });
+  }
+  function rack(x, z, w, d) {
+    for (const dx of [-w / 2 + 0.055, w / 2 - 0.055])
+      for (const dz of [-d / 2 + 0.055, d / 2 - 0.055])
+        box("선반 기둥", x + dx, z + dz, 0.105, 0.105, 0, 2.5, "#42657a");
+    for (const y of [0.19, 1.14, 2.14]) {
+      box("선반", x, z, w, d, y, y + 0.12, "#db8240", { rack: true });
+      for (const [i, dx] of [-0.29, 0.045, 0.29].entries()) {
+        if (y > 2 && i === 1) continue;
+        crate(
+          x + w * dx,
+          z + (i % 2 ? 0.04 : -0.05),
+          w * (i === 1 ? 0.17 : 0.21),
+          d * 0.72,
+          y + 0.12,
+          0.34 + 0.11 * (i % 2),
+          i === 1 ? "#b48658" : "#d2a26e",
+        );
+      }
+    }
+  }
+  rack(-5.2, 4.45, 3.8, 1.12);
+  rack(4.55, 4.25, 3.65, 1.14);
+  rack(5.95, -3.72, 2.7, 1.05);
+  crate(3.35, 1.65, 1.15, 0.95, 0, 0.76);
+  crate(3.27, 1.61, 0.82, 0.65, 0.76, 0.57);
+  crate(-3.4, -3.85, 1.02, 0.81, 0, 0.71);
+  crate(-2.38, -4.05, 0.67, 0.7, 0, 0.5);
+  function drum(id, x, z, r, h, color) {
+    roundIds.add(id);
+    cylinder(id, x, z, r, 0, h, color, { banded: true });
+  }
+  drum("파란 드럼통 1", 2.8, -2.2, 0.37, 0.92, "#3d7889");
+  drum("파란 드럼통 2", 3.62, -2.45, 0.37, 0.92, "#3b778c");
+  drum("파란 드럼통 3", 3.38, -1.46, 0.37, 0.92, "#477e8d");
+  drum("안전 기둥 1", -2.8, 1.26, 0.14, 0.77, "#e6b744");
+  drum("안전 기둥 2", -2.8, 2.15, 0.14, 0.77, "#e6b744");
+  drum("콘크리트 기둥", 6.7, 0.65, 0.36, 2.65, "#a7b2ba");
+  function trace(robot, height, yawOffset, pitch, range) {
+    const a = robot.yaw + yawOffset,
+      cp = Math.cos(pitch),
+      dx = Math.sin(a) * cp,
+      dz = Math.cos(a) * cp,
+      dy = Math.sin(pitch);
+    let limit = range + 1e-8,
+      id = null;
+    if (dy < -0.000001) {
+      const floor = -height / dy;
+      if (floor < limit) {
+        limit = floor;
+        id = "바닥";
+      }
+    }
+    for (const s of solids) {
+      const ox = robot.x - s.x,
+        oz = robot.z - s.z;
+      let near, far;
+      if (s.type === "box") {
+        let nx = -Infinity,
+          fx = Infinity,
+          nz = -Infinity,
+          fz = Infinity;
+        if (Math.abs(dx) < 1e-9) {
+          if (Math.abs(ox) > s.w / 2) continue;
+        } else {
+          const a = (-s.w / 2 - ox) / dx,
+            b = (s.w / 2 - ox) / dx;
+          nx = Math.min(a, b);
+          fx = Math.max(a, b);
+        }
+        if (Math.abs(dz) < 1e-9) {
+          if (Math.abs(oz) > s.d / 2) continue;
+        } else {
+          const a = (-s.d / 2 - oz) / dz,
+            b = (s.d / 2 - oz) / dz;
+          nz = Math.min(a, b);
+          fz = Math.max(a, b);
+        }
+        near = Math.max(nx, nz);
+        far = Math.min(fx, fz);
+      } else {
+        const k = dx * dx + dz * dz,
+          proj = ox * dx + oz * dz,
+          disc = proj * proj - k * (ox * ox + oz * oz - s.r * s.r);
+        if (disc < 0) continue;
+        const root = Math.sqrt(disc);
+        near = (-proj - root) / k;
+        far = (-proj + root) / k;
+      }
+      if (near > far || far < 0 || near >= limit) continue;
+      if (Math.abs(dy) < 1e-9) {
+        if (height < s.b || height > s.t) continue;
+      } else {
+        const e = (s.b - height) / dy,
+          f = (s.t - height) / dy;
+        near = Math.max(near, Math.min(e, f));
+        far = Math.min(far, Math.max(e, f));
+      }
+      if (near > far) continue;
+      const dist = near >= 0.04 ? near : far;
+      if (dist >= 0.04 && dist < limit) {
+        limit = dist;
+        id = s.id;
+      }
+    }
+    if (!id) return null;
+    return {
+      id,
+      r: limit,
+      x: robot.x + dx * limit,
+      y: height + dy * limit,
+      z: robot.z + dz * limit,
+      dx,
+      dy,
+      dz,
+    };
+  }
+  function scan(robot, cfg) {
+    const result = {
+      points: [],
+      horizontal: [],
+      emitted: 0,
+      min: Infinity,
+      ids: new Set(),
+    };
+    const channels = cfg.mode === 3 ? cfg.channels : 1;
+    const count = Math.max(
+      2,
+      Math.round(cfg.fov / cfg.step) + (cfg.fov === 360 ? 0 : 1),
+    );
+    const delta = cfg.fov / (cfg.fov === 360 ? count : count - 1);
+    for (let ch = 0; ch < channels; ch++) {
+      const pitch = channels > 1 ? rad(-15 + (30 * ch) / (channels - 1)) : 0;
+      for (let i = 0; i < count; i++) {
+        const angle = rad(-cfg.fov / 2 + i * delta);
+        const p = trace(robot, cfg.height, angle, pitch, cfg.range);
+        result.emitted++;
+        if (p && cfg.noise) {
+          const normal =
+            Math.sqrt(-2 * Math.log(Math.max(1e-9, Math.random()))) *
+            Math.cos(2 * Math.PI * Math.random());
+          p.r = clamp(p.r + (normal * cfg.noise) / 100, 0.02, cfg.range);
+          p.x = robot.x + p.dx * p.r;
+          p.z = robot.z + p.dz * p.r;
+          p.y = cfg.height + p.dy * p.r;
+        }
+        if (p) {
+          result.points.push(p);
+          result.ids.add(p.id);
+          result.min = Math.min(result.min, p.r);
+        }
+        if (ch === Math.floor(channels / 2))
+          result.horizontal.push({ angle, p });
+      }
+    }
+    return result;
+  }
+  function blocked(x, z) {
+    const radius = 0.3;
+    return solids.some((s) => {
+      if (s.b > 0.45) return false;
+      if (s.type === "cylinder")
+        return Math.hypot(x - s.x, z - s.z) < radius + s.r;
+      const dx = Math.max(0, Math.abs(x - s.x) - s.w / 2),
+        dz = Math.max(0, Math.abs(z - s.z) - s.d / 2);
+      return dx * dx + dz * dz < radius * radius;
+    });
+  }
+  function thin(points, size) {
+    const cells = new Map();
+    for (const p of points) {
+      const key = [p.x, p.y, p.z].map((v) => Math.floor(v / size)).join(",");
+      let cell = cells.get(key);
+      if (!cell) {
+        cell = { x: 0, y: 0, z: 0, n: 0 };
+        cells.set(key, cell);
+      }
+      cell.x += p.x;
+      cell.y += p.y;
+      cell.z += p.z;
+      cell.n++;
+    }
+    return Array.from(cells.values(), (c) => ({
+      x: c.x / c.n,
+      y: c.y / c.n,
+      z: c.z / c.n,
+    }));
+  }
+  return {
+    shapes,
+    solids,
+    roundIds,
+    start,
+    leftLane,
+    trace,
+    scan,
+    blocked,
+    thin,
+    rad,
+    clamp,
+  };
+})();
+
+</script>
+    <script>
+"use strict";
+const Draw = (() => {
+  const cache = new Map();
+  function shade(hex, k) {
+    const key = hex + k;
+    if (cache.has(key)) return cache.get(key);
+    const v = parseInt(hex.slice(1), 16),
+      rgb = [(v >> 16) & 255, (v >> 8) & 255, v & 255].map((n) =>
+        Math.round(Math.min(255, n * k)),
+      );
+    const result = "rgb(" + rgb.join(",") + ")";
+    cache.set(key, result);
+    return result;
+  }
+  function surface(el) {
+    const w = el.clientWidth,
+      h = el.clientHeight;
+    if (!w || !h) return null;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    if (
+      el.width !== Math.round(w * ratio) ||
+      el.height !== Math.round(h * ratio)
+    ) {
+      el.width = Math.round(w * ratio);
+      el.height = Math.round(h * ratio);
+    }
+    const c = el.getContext("2d");
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.clearRect(0, 0, w, h);
+    return { c, w, h };
+  }
+  function path(c, pts, fill, stroke, width = 1) {
+    if (!pts.length) return;
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    if (fill) {
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = width;
+      c.stroke();
+    }
+  }
+  function dot(c, x, y, r, fill) {
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function warehouse(el, s) {
+    const sf = surface(el);
+    if (!sf) return;
+    const { c, w, h } = sf;
+    const ca = Math.cos(s.camera.yaw),
+      sa = Math.sin(s.camera.yaw),
+      sp = Math.sin(s.camera.pitch),
+      cp = Math.cos(s.camera.pitch);
+    const scale =
+      Math.min(
+        w / (16 * Math.abs(ca) + 12 * Math.abs(sa) + 1.6),
+        h / ((16 * Math.abs(sa) + 12 * Math.abs(ca)) * sp + 3 * cp + 1.7),
+      ) * s.camera.zoom;
+    const sx = w / 2,
+      sy = h * 0.52 + 1.0 * scale * cp;
+    const pt = (x, y, z) => [
+      sx + (x * ca + z * sa) * scale,
+      sy + ((x * sa - z * ca) * sp - y * cp) * scale,
+    ];
+    const depth = (x, y, z) => (x * sa - z * ca) * cp + y * sp;
+    const ground = (x, z) => pt(x, 0, z);
+    const grad = c.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, s.geometry ? "#bfccd6" : "#192a3d");
+    grad.addColorStop(1, s.geometry ? "#dce5e9" : "#101c29");
+    c.fillStyle = grad;
+    c.fillRect(0, 0, w, h);
+    const line = (a, b, color, width = 1) =>
+      path(c, [a, b], null, color, width);
+    const floorPoly = [
+      ground(-8, -6),
+      ground(8, -6),
+      ground(8, 6),
+      ground(-8, 6),
+    ];
+    if (s.geometry) {
+      path(
+        c,
+        floorPoly.map(([x, y]) => [x + 3, y + 6]),
+        "#9caab3",
+      );
+      path(c, floorPoly, "#c3c6c2", "#9da8a8", 1);
+    }
+    for (let x = -8; x <= 8; x++) {
+      line(
+        ground(x, -6),
+        ground(x, 6),
+        s.geometry ? "#a5afad" : "#2c4150",
+        x % 2 === 0 ? 0.85 : 0.5,
+      );
+    }
+    for (let z = -6; z <= 6; z++) {
+      line(
+        ground(-8, z),
+        ground(8, z),
+        s.geometry ? "#a5afad" : "#2c4150",
+        z % 2 === 0 ? 0.85 : 0.5,
+      );
+    }
+    const poly = (pts, color, stroke) =>
+      path(
+        c,
+        pts.map((p) => pt(...p)),
+        color,
+        stroke,
+        0.65,
+      );
+    const jobs = [];
+    function addFace(points, color, edge, offset = 0) {
+      const d =
+        points.reduce((n, [x, y, z]) => n + depth(x, y, z), 0) / points.length;
+      jobs.push({ d: d + offset, fn: () => poly(points, color, edge) });
+    }
+    function block(s) {
+      const { x, z, w, d, b, t, color } = s;
+      const l = x - w / 2,
+        r = x + w / 2,
+        f = z - d / 2,
+        k = z + d / 2;
+      const back = ca >= 0 ? f : k,
+        side = sa >= 0 ? r : l;
+      const panel = [
+        [l, b, back],
+        [r, b, back],
+        [r, t, back],
+        [l, t, back],
+      ];
+      const end = [
+        [side, b, f],
+        [side, b, k],
+        [side, t, k],
+        [side, t, f],
+      ];
+      const top = [
+        [l, t, f],
+        [r, t, f],
+        [r, t, k],
+        [l, t, k],
+      ];
+      const outline = shade(color, 0.72);
+      addFace(panel, shade(color, 0.87), outline);
+      addFace(end, shade(color, 0.72), outline);
+      addFace(top, shade(color, 1.11), outline);
+      if (s.carton) {
+        const gap = w * 0.075;
+        addFace(
+          [
+            [x - gap, t + 0.004, f],
+            [x + gap, t + 0.004, f],
+            [x + gap, t + 0.004, k],
+            [x - gap, t + 0.004, k],
+          ],
+          "#e1c99f",
+          null,
+          0.04,
+        );
+        const bz = back + (ca >= 0 ? -0.003 : 0.003);
+        addFace(
+          [
+            [x - gap, t, bz],
+            [x + gap, t, bz],
+            [x + gap, t - 0.13, bz],
+            [x - gap, t - 0.13, bz],
+          ],
+          "#c9ab7d",
+          null,
+          0.04,
+        );
+      }
+      if (s.hazard)
+        for (let ax = l + 0.14; ax < r - 0.3; ax += 0.44) {
+          addFace(
+            [
+              [ax, t + 0.008, f],
+              [ax + 0.16, t + 0.008, f],
+              [ax + 0.3, t + 0.008, k],
+              [ax + 0.14, t + 0.008, k],
+            ],
+            "#414e55",
+            null,
+            0.03,
+          );
+        }
+    }
+    function round(s) {
+      const { x, z, r, b, t, color } = s,
+        N = 16,
+        ring = [];
+      for (let i = 0; i < N; i++) {
+        const a = (i * 2 * Math.PI) / N,
+          a2 = ((i + 1) * 2 * Math.PI) / N,
+          mid = (a + a2) / 2;
+        const x1 = x + r * Math.cos(a),
+          z1 = z + r * Math.sin(a),
+          x2 = x + r * Math.cos(a2),
+          z2 = z + r * Math.sin(a2);
+        ring.push([x1, t, z1]);
+        if (Math.cos(mid) * sa - Math.sin(mid) * ca < -0.04) continue;
+        const tint = 0.86 - 0.17 * Math.cos(mid) + 0.13 * Math.sin(mid);
+        const side = (lo, hi, fill) =>
+          addFace(
+            [
+              [x1, lo, z1],
+              [x2, lo, z2],
+              [x2, hi, z2],
+              [x1, hi, z1],
+            ],
+            fill,
+            null,
+            0.002,
+          );
+        side(b, t, shade(color, tint));
+        if (s.banded)
+          for (const frac of [0.24, 0.73])
+            side(
+              b + (t - b) * frac,
+              b + (t - b) * (frac + 0.055),
+              shade(color, tint * 0.75),
+            );
+      }
+      addFace(ring, shade(color, 1.13), shade(color, 0.78), r * 0.27);
+    }
+    const rings = (x, z, r, y = 0) =>
+      Array.from({ length: 41 }, (_, i) =>
+        pt(
+          x + r * Math.cos((i * Math.PI) / 20),
+          y,
+          z + r * Math.sin((i * Math.PI) / 20),
+        ),
+      );
+    const { x: rx, z: rz, yaw } = s.robot;
+    if (s.geometry) {
+      // Remove the two camera-facing walls for a cutaway view. All four still return beams.
+      for (const wall of Lab.shapes.filter((a) => a.wall)) {
+        const rear =
+          (wall.wall === "north" && ca > 0) ||
+          (wall.wall === "south" && ca < 0) ||
+          (wall.wall === "west" && sa > 0) ||
+          (wall.wall === "east" && sa < 0);
+        if (!rear) continue;
+        const alongX = wall.w > wall.d,
+          A = alongX ? [-8, wall.z] : [wall.x, -6],
+          B = alongX ? [8, wall.z] : [wall.x, 6];
+        const wallface = (lo, hi, col) =>
+          poly(
+            [
+              [A[0], lo, A[1]],
+              [B[0], lo, B[1]],
+              [B[0], hi, B[1]],
+              [A[0], hi, A[1]],
+            ],
+            col,
+          );
+        wallface(0, 2.7, alongX ? "#a4b0b1" : "#95a3a7");
+        wallface(0, 0.19, "#84959a");
+        wallface(2.63, 2.7, "#d3dad7");
+        for (let k = 1; k < (alongX ? 8 : 6); k++) {
+          const t = k / (alongX ? 8 : 6),
+            x = A[0] + (B[0] - A[0]) * t,
+            z = A[1] + (B[1] - A[1]) * t;
+          line(pt(x, 0.2, z), pt(x, 2.65, z), "#8e9da1", 0.7);
+        }
+      }
+      for (let z = -4.8; z < 4; z += 1.1) {
+        for (const x of [-1.8, 1.8])
+          poly(
+            [
+              [x, 0.007, z],
+              [x + 0.055, 0.007, z],
+              [x + 0.055, 0.007, z + 0.62],
+              [x, 0.007, z + 0.62],
+            ],
+            "#e5ca7f",
+          );
+      }
+      for (const sh of Lab.shapes) {
+        if (sh.wall) continue;
+        if (sh.b === 0) {
+          const wx = sh.w || sh.r * 2,
+            dz = sh.d || sh.r * 2;
+          path(
+            c,
+            [
+              [sh.x - wx / 2, sh.z - dz / 2],
+              [sh.x + wx / 2, sh.z - dz / 2],
+              [sh.x + wx / 2 + 0.28 * sh.t, sh.z + dz / 2 + 0.14 * sh.t],
+              [sh.x - wx / 2 + 0.28 * sh.t, sh.z + dz / 2 + 0.14 * sh.t],
+            ].map(([x, z]) => ground(x, z)),
+            "#394b5628",
+          );
+        }
+        if (sh.type === "box") block(sh);
+        else round(sh);
+      }
+    }
+    const bodyY = Math.min(0.26, s.cfg.height * 0.56);
+    path(
+      c,
+      rings(rx, rz, 0.69, 0.012),
+      s.geometry ? "#068d8e25" : "#15ccba15",
+      s.geometry ? "#188d89" : "#23988b",
+      1,
+    );
+    round({ x: rx, z: rz, r: 0.32, b: 0.055, t: bodyY, color: "#254559" });
+    round({
+      x: rx,
+      z: rz,
+      r: 0.3,
+      b: bodyY,
+      t: bodyY + 0.046,
+      color: "#42b6ac",
+    });
+    round({
+      x: rx,
+      z: rz,
+      r: 0.07,
+      b: bodyY + 0.04,
+      t: Math.max(bodyY + 0.05, s.cfg.height - 0.035),
+      color: "#34586c",
+    });
+    round({
+      x: rx,
+      z: rz,
+      r: 0.14,
+      b: s.cfg.height - 0.035,
+      t: s.cfg.height + 0.035,
+      color: "#58eee2",
+    });
+    jobs.sort((a, b) => a.d - b.d);
+    for (const j of jobs) j.fn();
+    const origin = pt(rx, s.cfg.height, rz);
+    if (s.rays) {
+      const beams = s.scan.horizontal,
+        step = Math.max(1, Math.floor(beams.length / 52));
+      for (let i = 0; i < beams.length; i += step) {
+        const p = beams[i].p;
+        if (p)
+          line(
+            origin,
+            pt(p.x, p.y, p.z),
+            s.geometry ? "#008e8163" : "#32d4c85c",
+            0.95,
+          );
+      }
+    }
+    const points = s.display,
+      skip = Math.max(1, Math.ceil(points.length / 9000));
+    c.fillStyle = s.geometry ? "#0a8178" : "#61f5dd";
+    const size = s.geometry ? 2.5 : 2.2;
+    for (let i = 0; i < points.length; i += skip) {
+      const p = points[i],
+        [x, y] = pt(p.x, p.y, p.z);
+      c.fillRect(x - size / 2, y - size / 2, size, size);
+    }
+    if (s.highlight) {
+      const p = s.highlight.hit;
+      const end = p
+        ? pt(p.x, p.y, p.z)
+        : pt(
+            rx + s.highlight.dir[0] * s.cfg.range,
+            s.cfg.height + s.highlight.dir[1] * s.cfg.range,
+            rz + s.highlight.dir[2] * s.cfg.range,
+          );
+      line(origin, end, "#f6922f", 2.6);
+      if (p) dot(c, end[0], end[1], 4, "#ffdc78");
+    }
+    const front = pt(rx + 0.7 * Math.sin(yaw), 0.02, rz + 0.7 * Math.cos(yaw));
+    line(pt(rx, 0.02, rz), front, "#087a73", 2.5);
+    const mark = pt(rx, s.cfg.height + 0.14, rz);
+    c.font = "bold 11px system-ui";
+    c.textAlign = "center";
+    c.fillStyle = "#194c54";
+    c.fillRect(mark[0] - 16, mark[1] - 21, 32, 16);
+    c.fillStyle = "white";
+    c.fillText("로봇", mark[0], mark[1] - 9);
+  }
+  function radar(el, s) {
+    const sf = surface(el);
+    if (!sf) return;
+    const { c, w, h } = sf;
+    c.fillStyle = "#101c2a";
+    c.fillRect(0, 0, w, h);
+    c.font = "10px ui-monospace,monospace";
+    if (s.plot === "angle") {
+      const l = 39,
+        t = 33,
+        r = w - 13,
+        b = h - 28;
+      for (let i = 0; i <= 4; i++) {
+        const y = b - ((b - t) * i) / 4;
+        path(
+          c,
+          [
+            [l, y],
+            [r, y],
+          ],
+          null,
+          "#294054",
+        );
+        c.fillStyle = "#98adbb";
+        c.fillText(((s.cfg.range * i) / 4).toFixed(0), 9, y + 3);
+      }
+      for (const deg of [-s.cfg.fov / 2, 0, s.cfg.fov / 2]) {
+        const x = l + (deg / s.cfg.fov + 0.5) * (r - l);
+        path(
+          c,
+          [
+            [x, t],
+            [x, b],
+          ],
+          null,
+          "#294054",
+        );
+        c.fillStyle = "#97adbc";
+        c.textAlign = "center";
+        c.fillText(deg + "°", Lab.clamp(x, l + 6, r - 9), b + 12);
+      }
+      c.textAlign = "left";
+      let prev = null;
+      for (const b0 of s.scan.horizontal) {
+        const hit = b0.p;
+        if (!hit) {
+          prev = null;
+          continue;
+        }
+        const p = [
+          l + (b0.angle / Lab.rad(s.cfg.fov) + 0.5) * (r - l),
+          b - (hit.r / s.cfg.range) * (b - t),
+        ];
+        if (prev) path(c, [prev, p], null, "#38a49d", 1);
+        dot(c, p[0], p[1], 1.8, "#56e5d0");
+        prev = p;
+      }
+      return;
+    }
+    const cx = w / 2,
+      cy = h * 0.52,
+      R = Math.min(w * 0.44, (h - 40) * 0.48);
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+    g.addColorStop(0, "#14383c");
+    g.addColorStop(0.7, "#132b34");
+    g.addColorStop(1, "#101f2d");
+    dot(c, cx, cy, R, g);
+    for (let i = 1; i <= 4; i++) {
+      const rr = (R * i) / 4;
+      c.beginPath();
+      c.arc(cx, cy, rr, 0, Math.PI * 2);
+      c.strokeStyle = i === 4 ? "#3a5661" : "#2a454f";
+      c.lineWidth = 1;
+      c.stroke();
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      path(
+        c,
+        [
+          [cx, cy],
+          [cx + R * Math.cos(a), cy + R * Math.sin(a)],
+        ],
+        null,
+        "#2c424e",
+        0.8,
+      );
+    }
+    for (let i = 0; i < 60; i++) {
+      const a = (i * Math.PI) / 30;
+      path(
+        c,
+        [
+          [cx + R * Math.cos(a), cy + R * Math.sin(a)],
+          [
+            cx + (R + (i % 5 === 0 ? 4 : 2)) * Math.cos(a),
+            cy + (R + (i % 5 === 0 ? 4 : 2)) * Math.sin(a),
+          ],
+        ],
+        null,
+        "#49606b",
+        0.8,
+      );
+    }
+    c.textAlign = "center";
+    c.fillStyle = "#88a5b0";
+    c.fillText(s.cfg.range / 2 + " m", cx + R * 0.5, cy + 12);
+    for (const { angle, p } of s.scan.horizontal) {
+      if (!p) continue;
+      const rr = (R * p.r) / s.cfg.range;
+      dot(
+        c,
+        cx + Math.sin(angle) * rr,
+        cy - Math.cos(angle) * rr,
+        1.9,
+        "#62efcc",
+      );
+    }
+    path(
+      c,
+      [
+        [cx, cy - 6],
+        [cx - 4, cy + 4],
+        [cx, cy + 2],
+        [cx + 4, cy + 4],
+      ],
+      "#d7fbf2",
+    );
+  }
+  function side(el, s) {
+    const sf = surface(el);
+    if (!sf) return;
+    const { c, w, h } = sf;
+    const l = 34,
+      right = 22,
+      base = h - 25,
+      top = 14;
+    // Longitudinal section along the selected azimuth through the fixed robot.
+    const cos = Math.cos(Lab.rad(s.aim)),
+      wall = (6 - Lab.start.z) / cos,
+      barrier = (1.83 - Lab.start.z) / cos;
+    const hitsBarrier =
+      Math.abs(Math.tan(Lab.rad(s.aim)) * (1.83 - Lab.start.z)) <= 1.3;
+    const u = (w - l - right) / wall,
+      v = (base - top) / 1.05,
+      X = (d) => l + d * u,
+      Y = (y) => base - y * v;
+    const rect = (d, b, width, tint, height) => {
+      c.fillStyle = tint;
+      c.fillRect(X(d), Y(b + height), width * u, height * v);
+    };
+    c.fillStyle = "#d4dedc";
+    c.fillRect(l - 15, base, w - l - right + 20, 5);
+    rect(wall, 0, 0.12, "#7b8e9a", 1);
+    if (hitsBarrier) rect(barrier, 0, 0.3 / cos, "#e8a358", 0.35);
+    rect(-0.18, 0, 0.36, "#3e6877", Math.min(0.17, s.cfg.height));
+    rect(-0.028, 0, 0.056, "#4a6a73", s.cfg.height);
+    dot(c, X(0), Y(s.cfg.height), 4.5, "#009785");
+    c.fillStyle = "#263e52";
+    c.font = "11px system-ui";
+    c.textAlign = "left";
+    c.fillText(
+      Math.round(s.cfg.height * 100) + " cm",
+      2,
+      Math.max(12, Y(s.cfg.height) - 8),
+    );
+    c.fillText("로봇", l - 12, base + 20);
+    if (hitsBarrier) c.fillText("35 cm 턱", X(barrier) - 17, base + 20);
+    c.fillText("벽", X(wall) - 4, base + 20);
+    if (s.highlight) {
+      const h0 = s.highlight,
+        hit = h0.hit,
+        range = hit ? hit.r : s.cfg.range,
+        dx = range * Math.cos(h0.pitch),
+        y = s.cfg.height + range * Math.sin(h0.pitch);
+      c.save();
+      c.beginPath();
+      c.rect(l - 2, 0, w - l, h);
+      c.clip();
+      path(
+        c,
+        [
+          [X(0), Y(s.cfg.height)],
+          [X(dx), Y(y)],
+        ],
+        null,
+        "#dd7a22",
+        2.5,
+      );
+      if (hit) dot(c, X(dx), Y(y), 4.5, "#d06212");
+      c.restore();
+    }
+  }
+  return { warehouse, radar, side };
+})();
+
+</script>
+    <script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    all = (selector) => Array.from(document.querySelectorAll(selector));
+  const radians = Lab.rad,
+    cfg = {
+      mode: 2,
+      height: 0.5,
+      range: 12,
+      step: 2,
+      fov: 270,
+      hz: 5,
+      noise: 0,
+      channels: 7,
+    };
+  const cameraDefault = { yaw: 0.62, pitch: 0.57, zoom: 1.02 };
+  const s = {
+    cfg,
+    robot: { ...Lab.start },
+    camera: { ...cameraDefault },
+    running: false,
+    time: 0,
+    travel: 0,
+    collisions: 0,
+    contact: false,
+    geometry: true,
+    rays: true,
+    plot: "top",
+    mode: "sensor",
+    source: "latest",
+    display: [],
+    history: [],
+    highlight: null,
+    aim: 0,
+    scan: null,
+  };
+  const missions = {
+    low: false,
+    lane: false,
+    laneEntered: false,
+    round: new Set(),
+    map: false,
+  };
+  const held = new Set(),
+    storeKey = "lidar-classroom-note-v1";
+  let notes = { prediction: "", records: [], conclusion: "", strokes: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storeKey));
+    if (saved && typeof saved === "object") {
+      for (const k of ["prediction", "conclusion"])
+        if (typeof saved[k] === "string") notes[k] = saved[k];
+      if (Array.isArray(saved.records))
+        notes.records = saved.records
+          .filter((r) => r && typeof r.text === "string")
+          .slice(-12);
+      if (Array.isArray(saved.strokes))
+        notes.strokes = saved.strokes.filter(Array.isArray).slice(-100);
+    }
+  } catch {}
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(notes));
+      $("saveStatus").textContent = "저장됨";
+    } catch {
+      $("saveStatus").textContent = "내려받기로 보관하세요";
+    }
+  }
+  let noticeTimer;
+  function notice(msg) {
+    $("notice").textContent = msg;
+    $("notice").classList.add("show");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => $("notice").classList.remove("show"), 2000);
+  }
+  const setPressed = (el, on) => el.setAttribute("aria-pressed", String(on));
+  const fmt = (n) => n.toLocaleString("ko-KR"),
+    cm = () => Math.round(cfg.height * 100);
+  let frameId = 0,
+    lastFrame = 0,
+    scanClock = 0,
+    dirty = true;
+  function redraw() {
+    dirty = true;
+    if (!frameId) frameId = requestAnimationFrame(frame);
+  }
+  function refreshDisplay() {
+    if (s.source === "latest") s.display = s.scan.points;
+    else if (s.source === "history") s.display = s.history;
+    else {
+      s.display = Lab.thin(s.history, Number($("voxel").value));
+      if (
+        s.display.length >= 300 &&
+        s.display.length <= 5000 &&
+        new Set(s.history.map((p) => p.id).filter((id) => id !== "바닥"))
+          .size >= 5 &&
+        s.travel > 0.5
+      )
+        missions.map = true;
+    }
+    $("shown").textContent = fmt(s.display.length) + "개";
+    redraw();
+  }
+  function measure(collect = true) {
+    s.scan = Lab.scan(s.robot, cfg);
+    if (collect) {
+      s.history.push(...s.scan.points);
+      if (s.history.length > 40000)
+        s.history.splice(0, s.history.length - 40000);
+      if (s.scan.ids.has("턱")) missions.low = true;
+      for (const id of s.scan.ids)
+        if (Lab.roundIds.has(id)) missions.round.add(id);
+    }
+    refreshDisplay();
+    $("nearest").innerHTML = Number.isFinite(s.scan.min)
+      ? s.scan.min.toFixed(2) + "<small>m</small>"
+      : "—";
+    $("count").innerHTML = fmt(s.scan.points.length) + "<small>개</small>";
+    $("beamStats").textContent =
+      "보낸 빛 " +
+      fmt(s.scan.emitted) +
+      "줄 · 돌아온 점 " +
+      fmt(s.scan.points.length) +
+      "개 · 미검출 " +
+      fmt(s.scan.emitted - s.scan.points.length) +
+      "줄";
+    $("radarrange").textContent = cfg.range + " m";
+    $("modeInfo").textContent =
+      cfg.mode + "D · " + fmt(s.scan.emitted) + "줄 / 스캔";
+    refreshMissions();
+  }
+  function clearKeys() {
+    held.clear();
+    all("[data-drive]").forEach((el) => el.classList.remove("pressed"));
+    s.contact = false;
+  }
+  function running(on) {
+    s.running = on;
+    clearKeys();
+    scanClock = 0;
+    $("run").innerHTML = on
+      ? "<span aria-hidden='true'>Ⅱ</span> 일시 정지"
+      : "<span aria-hidden='true'>▶</span> 스캔 시작";
+    $("status").textContent = on ? "스캔 중" : "일시 정지";
+    $("status").classList.toggle("on", on);
+    redraw();
+  }
+  function resetPose(pose) {
+    running(false);
+    s.robot = { ...pose };
+    s.highlight = null;
+    missions.laneEntered = false;
+    measure(false);
+  }
+  $("run").onclick = () => {
+    running(!s.running);
+    if (s.running) measure();
+  };
+  $("reset").onclick = () => {
+    resetPose(Lab.start);
+    if (s.mode === "height") syncEvidence();
+    notice("로봇을 처음 위치로 옮겼습니다.");
+  };
+  $("emergency").onclick = () => {
+    running(false);
+    notice("로봇과 스캔을 멈췄습니다.");
+  };
+  function updateClock() {
+    const total = Math.floor(s.time);
+    $("simtime").textContent = [Math.floor(total / 60), total % 60]
+      .map((i) => String(i).padStart(2, "0"))
+      .join(":");
+  }
+  function advance(dt) {
+    const forward = Number(held.has("w")) - Number(held.has("s")),
+      turn = Number(held.has("d")) - Number(held.has("a"));
+    if (s.mode === "height") return;
+    s.robot.yaw += turn * dt * 1.65;
+    const dist = forward * dt * 1.9,
+      x = s.robot.x + Math.sin(s.robot.yaw) * dist,
+      z = s.robot.z + Math.cos(s.robot.yaw) * dist;
+    const hit = !!dist && Lab.blocked(x, z);
+    if (hit && !s.contact) {
+      s.collisions++;
+      missions.laneEntered = false;
+      notice("물체에 닿았습니다. 후진해서 방향을 바꿔 보세요.");
+    }
+    s.contact = hit;
+    if (dist && !hit) {
+      const oldZ = s.robot.z;
+      s.robot.x = x;
+      s.robot.z = z;
+      s.travel += Math.abs(dist);
+      if (Math.abs(x - Lab.leftLane) < 0.3) {
+        if (oldZ <= -1.85 && z > -1.85) missions.laneEntered = true;
+        if (missions.laneEntered && oldZ < 1.55 && z >= 1.55) {
+          missions.lane = true;
+          missions.laneEntered = false;
+          notice("좁은 통로 통과!");
+        }
+      }
+      if (z < -1.85 || Math.abs(x - Lab.leftLane) > 0.52)
+        missions.laneEntered = false;
+    }
+  }
+  function frame(ts) {
+    frameId = 0;
+    const dt = lastFrame ? Math.min(0.08, (ts - lastFrame) / 1000) : 0;
+    lastFrame = ts;
+    if (s.running) {
+      advance(dt);
+      s.time += dt;
+      scanClock += dt;
+      updateClock();
+      if (scanClock >= 1 / cfg.hz) {
+        scanClock %= 1 / cfg.hz;
+        measure();
+      }
+      if (held.size) dirty = true;
+    }
+    if (dirty) {
+      dirty = false;
+      Draw.warehouse($("world"), s);
+      Draw.radar($("radar"), s);
+      if (s.mode === "height") Draw.side($("side"), s);
+    }
+    if (s.running && !frameId) frameId = requestAnimationFrame(frame);
+    if (!s.running) lastFrame = 0;
+  }
+  function startDrive(key) {
+    if (s.mode === "height") {
+      notice("높이 실험 중에는 로봇을 고정합니다. 주행 도전에서 운전하세요.");
+      return;
+    }
+    if (!s.running) running(true);
+    if (!held.has(key)) {
+      held.add(key);
+      advance(0.045);
+      measure();
+      all('[data-drive="' + key + '"]').forEach((el) =>
+        el.classList.add("pressed"),
+      );
+    }
+  }
+  function stopDrive(key) {
+    held.delete(key);
+    all('[data-drive="' + key + '"]').forEach((el) =>
+      el.classList.remove("pressed"),
+    );
+  }
+  const keyboardKeys = {
+    w: "w",
+    a: "a",
+    s: "s",
+    d: "d",
+    ArrowUp: "w",
+    ArrowDown: "s",
+    ArrowLeft: "a",
+    ArrowRight: "d",
+  };
+  function boundKey(e) {
+    return keyboardKeys[e.key] || keyboardKeys[e.key.toLowerCase()];
+  }
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      document.querySelector("dialog[open]") ||
+      e.target.closest("input,textarea,select,summary")
+    )
+      return;
+    if (e.code === "Space" && (s.running || !e.target.closest("button,a"))) {
+      e.preventDefault();
+      if (!e.repeat) $("emergency").click();
+      return;
+    }
+    const k = boundKey(e);
+    if (k) {
+      e.preventDefault();
+      if (!e.repeat) startDrive(k);
+    }
+  });
+  document.addEventListener("keyup", (e) => {
+    const k = boundKey(e);
+    if (k) stopDrive(k);
+  });
+  all("[data-drive]").forEach((el) => {
+    el.onpointerdown = (e) => {
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      startDrive(el.dataset.drive);
+    };
+    el.onlostpointercapture = () => stopDrive(el.dataset.drive);
+    el.onclick = (e) => {
+      if (e.detail === 0) {
+        startDrive(el.dataset.drive);
+        stopDrive(el.dataset.drive);
+      }
+    };
+  });
+  window.addEventListener("blur", clearKeys);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) running(false);
+  });
+  function geometry(val) {
+    s.geometry = val;
+    setPressed($("viewWorld"), val);
+    setPressed($("viewPoints"), !val);
+    redraw();
+  }
+  $("viewWorld").onclick = () => geometry(true);
+  $("viewPoints").onclick = () => geometry(false);
+  const cameraZoom = (factor) => {
+    s.camera.zoom = Lab.clamp(s.camera.zoom * factor, 0.6, 2.8);
+    redraw();
+  };
+  $("zoomIn").onclick = () => cameraZoom(1.18);
+  $("zoomOut").onclick = () => cameraZoom(1 / 1.18);
+  $("cameraHome").onclick = () => {
+    s.camera = { ...cameraDefault };
+    redraw();
+  };
+  const world = $("world");
+  let drag = null;
+  world.onpointerdown = (e) => {
+    world.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+  world.onpointermove = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    s.camera.yaw += (e.clientX - drag.x) * 0.008;
+    s.camera.pitch = Lab.clamp(
+      s.camera.pitch + (e.clientY - drag.y) * 0.006,
+      0.22,
+      1.4,
+    );
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    redraw();
+  };
+  world.onlostpointercapture = () => (drag = null);
+  world.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      cameraZoom(e.deltaY > 0 ? 0.93 : 1.075);
+    },
+    { passive: false },
+  );
+  function plot(type) {
+    s.plot = type;
+    setPressed($("topPlot"), type === "top");
+    setPressed($("anglePlot"), type === "angle");
+    $("radartitle").textContent =
+      type === "top" ? "위에서 본 스캔" : "각도에 따른 거리";
+    $("radaraxis").textContent =
+      type === "angle"
+        ? "가로 · 각도 / 세로 · m"
+        : cfg.mode === 3
+          ? "수평 채널 · 앞쪽 ↑"
+          : "앞쪽 ↑";
+    redraw();
+  }
+  $("topPlot").onclick = () => plot("top");
+  $("anglePlot").onclick = () => plot("angle");
+  const advanced = [
+    ["fov", "좌우로 훑는 각도", 90, 360, 30, "°"],
+    ["step", "빛과 빛 사이의 각도", 1, 5, 1, "°"],
+    ["hz", "1초 동안 스캔하는 횟수", 1, 10, 1, "회"],
+    ["noise", "거리 측정의 흔들림", 0, 10, 1, "cm"],
+    ["channels", "3D로 찍는 높이 수", 3, 11, 2, "개"],
+  ];
+  const adv = $("advanced");
+  for (const [k, label, min, max, step, unit] of advanced) {
+    const line = document.createElement("div");
+    line.className = "slide";
+    line.innerHTML =
+      '<label for="adv-' +
+      k +
+      '">' +
+      label +
+      '</label><output id="val-' +
+      k +
+      '"></output><input type="range" id="adv-' +
+      k +
+      '" min="' +
+      min +
+      '" max="' +
+      max +
+      '" step="' +
+      step +
+      '">';
+    adv.append(line);
+    $("adv-" + k).oninput = (e) => {
+      cfg[k] = Number(e.target.value);
+      changeSettings();
+    };
+  }
+  function sync() {
+    $("heightControl").value = cm();
+    $("heightVal").textContent = cm() + " cm";
+    $("rangeControl").value = cfg.range;
+    $("rangeVal").textContent = cfg.range + " m";
+    for (const [key, , , , , unit] of advanced) {
+      $("adv-" + key).value = cfg[key];
+      $("val-" + key).textContent = cfg[key] + " " + unit;
+    }
+    $("adv-channels").disabled = cfg.mode !== 3;
+    all("[data-mode]").forEach((b) =>
+      setPressed(b, Number(b.dataset.mode) === cfg.mode),
+    );
+    all("[data-preset]").forEach((b) =>
+      setPressed(
+        b,
+        (cfg.mode === 3 && cm() === 50
+          ? "multi"
+          : cfg.mode === 2 && cm() === 25
+            ? "low"
+            : cfg.mode === 2 && cm() === 50
+              ? "high"
+              : "") === b.dataset.preset,
+      ),
+    );
+    plot(s.plot);
+  }
+  function changeSettings() {
+    s.highlight = null;
+    sync();
+    measure();
+    if (s.mode === "height") syncEvidence();
+  }
+  $("heightControl").oninput = (e) => {
+    cfg.height = Number(e.target.value) / 100;
+    changeSettings();
+  };
+  $("rangeControl").oninput = (e) => {
+    cfg.range = Number(e.target.value);
+    changeSettings();
+  };
+  all("[data-mode]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        cfg.mode = Number(el.dataset.mode);
+        changeSettings();
+      }),
+  );
+  $("rays").onchange = (e) => {
+    s.rays = e.target.checked;
+    redraw();
+  };
+  $("source").onchange = (e) => {
+    s.source = e.target.value;
+    $("voxelRow").hidden = s.source !== "filtered";
+    refreshDisplay();
+    refreshMissions();
+  };
+  $("voxel").onchange = () => {
+    refreshDisplay();
+    refreshMissions();
+  };
+  $("clearCloud").onclick = () => {
+    s.history = [];
+    refreshDisplay();
+    notice(
+      s.running
+        ? "모은 점을 비웠습니다. 다음 스캔부터 다시 모읍니다."
+        : "모은 점을 비웠습니다.",
+    );
+  };
+  const missionData = [
+    [
+      "low",
+      "낮은 턱 발견",
+      "센서 높이를 바꾸거나 3D로 전환해 35 cm 턱에서 돌아온 점을 찾으세요.",
+      "턱 실험 열기",
+    ],
+    [
+      "lane",
+      "좁은 통로 통과",
+      "폭 1 m 통로를 벽에 닿지 않고 반대편 끝까지 주행하세요. 로봇의 폭은 60 cm예요.",
+      "입구로 이동",
+    ],
+    [
+      "round",
+      "둥근 물체 수집",
+      "창고를 돌며 드럼통과 기둥 6개에서 각각 점을 받아 보세요.",
+      "측정점 보기",
+    ],
+    [
+      "map",
+      "점 지도 간추리기",
+      "50 cm 넘게 주행해 물체 종류·표식 5개 이상에서 점을 모으고, 간추린 점을 300~5,000개로 맞추세요.",
+      "점 설정 열기",
+    ],
+  ];
+  function missionDone(key) {
+    return key === "round"
+      ? missions.round.size === Lab.roundIds.size
+      : missions[key];
+  }
+  const missionList = $("missionList");
+  missionData.forEach(([key, title, desc, action]) => {
+    const row = document.createElement("div");
+    row.className = "mission";
+    row.innerHTML =
+      "<div><b>" +
+      title +
+      "</b><p>" +
+      desc +
+      '</p><small id="prog-' +
+      key +
+      '"></small></div><button class="smallbtn">' +
+      action +
+      "</button>";
+    missionList.append(row);
+    row.querySelector("button").onclick = () => {
+      if (key === "low") activate("height", true);
+      if (key === "lane") {
+        resetPose({ x: Lab.leftLane, z: -2.65, yaw: 0 });
+        geometry(true);
+        focusWorld();
+        notice("통로를 향해 섰습니다. W 또는 ▲로 전진하세요.");
+      }
+      if (key === "round") {
+        geometry(false);
+        focusWorld();
+        notice("스캔하며 드럼통과 기둥 주변을 살펴보세요.");
+      }
+      if (key === "map") {
+        activate("sensor", true);
+        $("source").value = "filtered";
+        $("source").dispatchEvent(new Event("change"));
+        $("source").focus();
+      }
+    };
+  });
+  function refreshMissions() {
+    for (const [key] of missionData) {
+      $("prog-" + key).textContent = missionDone(key)
+        ? "✓ 완료"
+        : key === "round"
+          ? missions.round.size + " / " + Lab.roundIds.size + "개 발견"
+          : key === "lane" && missions.laneEntered
+            ? "통로 안 · 계속 전진"
+            : "진행 전";
+    }
+    $("passed").textContent =
+      missionData.filter(([k]) => missionDone(k)).length + " / 4 완료";
+    $("telemetry").textContent =
+      "주행 거리 " +
+      s.travel.toFixed(2) +
+      " m　·　충돌 " +
+      s.collisions +
+      "회　·　위치 (" +
+      s.robot.x.toFixed(2) +
+      ", " +
+      s.robot.z.toFixed(2) +
+      ") m";
+  }
+  function focusWorld() {
+    world.scrollIntoView({ block: "center" });
+    world.focus({ preventScroll: true });
+  }
+  function fixture() {
+    Object.assign(cfg, {
+      mode: 2,
+      height: 0.5,
+      range: 12,
+      noise: 0,
+      channels: 7,
+    });
+    s.aim = 0;
+    $("aim").value = 0;
+    $("aimVal").textContent = "정면 0°";
+    s.source = "latest";
+    $("source").value = "latest";
+    $("voxelRow").hidden = true;
+    s.rays = true;
+    $("rays").checked = true;
+    resetPose(Lab.start);
+    geometry(true);
+    changeSettings();
+  }
+  function activate(id, scroll = false) {
+    const changed = s.mode !== id;
+    clearKeys();
+    s.mode = id;
+    all(".toolsection").forEach((el) => (el.hidden = el.id !== id));
+    all("[data-tab]").forEach((el) => {
+      const on = el.dataset.tab === id;
+      el.classList.toggle("selected", on);
+      setPressed(el, on);
+    });
+    if (id === "height" && changed) fixture();
+    else if (changed) s.highlight = null;
+    if (scroll)
+      document.querySelector(".sections").scrollIntoView({ block: "start" });
+    redraw();
+  }
+  all("[data-tab]").forEach(
+    (el) => (el.onclick = () => activate(el.dataset.tab)),
+  );
+  $("fixture").onclick = () => {
+    fixture();
+    notice("같은 출발 조건으로 돌아갔습니다.");
+  };
+  all("[data-preset]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        const key = el.dataset.preset;
+        cfg.mode = key === "multi" ? 3 : 2;
+        cfg.height = key === "low" ? 0.25 : 0.5;
+        changeSettings();
+      }),
+  );
+  $("aim").oninput = (e) => {
+    s.aim = Number(e.target.value);
+    $("aimVal").textContent =
+      s.aim === 0
+        ? "정면 0°"
+        : (s.aim < 0 ? "왼쪽 " : "오른쪽 ") + Math.abs(s.aim) + "°";
+    s.highlight = null;
+    syncEvidence();
+    redraw();
+  };
+  function syncEvidence() {
+    const h = s.highlight;
+    $("record").disabled = !h;
+    $("evidence").textContent = !h
+      ? "빛 한 줄을 쏘면 도착한 위치가 표시됩니다."
+      : h.hit
+        ? "센서 " +
+          cm() +
+          " cm · " +
+          h.angleText +
+          " · " +
+          h.hit.id +
+          "에 점이 찍혔어요 (" +
+          h.hit.r.toFixed(2) +
+          " m)."
+        : "센서 " +
+          cm() +
+          " cm · " +
+          h.angleText +
+          " · 설정한 거리 안에서 돌아온 점이 없어요.";
+  }
+  $("pulse").onclick = () => {
+    const angle = radians(s.aim),
+      pitch =
+        cfg.mode === 3
+          ? radians(
+              -15 +
+                (30 * (Math.floor(cfg.channels / 2) - 1)) / (cfg.channels - 1),
+            )
+          : 0;
+    const yaw = s.robot.yaw + angle;
+    s.highlight = {
+      hit: Lab.trace(s.robot, cfg.height, angle, pitch, cfg.range),
+      pitch,
+      dir: [
+        Math.sin(yaw) * Math.cos(pitch),
+        Math.sin(pitch),
+        Math.cos(yaw) * Math.cos(pitch),
+      ],
+      angleText: pitch
+        ? "아래 " + Math.abs((pitch * 180) / Math.PI).toFixed(1) + "°"
+        : "수평",
+    };
+    measure();
+    syncEvidence();
+    redraw();
+  };
+  $("record").onclick = () => {
+    if (!s.highlight) return;
+    Draw.side($("side"), s);
+    const text =
+      cfg.mode +
+      "D · " +
+      $("aimVal").textContent +
+      " · " +
+      $("evidence").textContent;
+    notes.records.push({ text, picture: $("side").toDataURL("image/png") });
+    if (notes.records.length > 12) notes.records.shift();
+    save();
+    notice("옆모습과 측정 결과를 탐구 노트에 담았습니다.");
+  };
+  $("prediction").value = notes.prediction;
+  $("prediction").onchange = (e) => {
+    notes.prediction = e.target.value;
+    save();
+  };
+  const steps = [
+    [
+      "0–5분",
+      "사람이 본 창고, 로봇이 본 창고",
+      "앞에 무엇이 있는지 예상하고 ‘측정점만’으로 바꿔 보세요.",
+      "두 화면 비교",
+      "world",
+    ],
+    [
+      "5–12분",
+      "빛 한 줄로 벽 찾기",
+      "턱 실험에서 빛을 한 줄 쏘고 방향을 돌려 보세요. 돌아온 점이 어디로 옮겨 가나요?",
+      "빛 한 줄 실험",
+      "height",
+    ],
+    [
+      "12–25분",
+      "35 cm 턱의 비밀",
+      "예상한 뒤 2D 센서의 높이만 50 cm에서 25 cm로 바꾸세요. 두 결과를 각각 기록하세요.",
+      "높이 비교",
+      "height",
+    ],
+    [
+      "25–38분",
+      "여러 높이로 보고 운전하기",
+      "3D · 50 cm를 시험한 뒤 짝과 운전·관찰 역할을 바꾸며 좁은 통로에 도전하세요.",
+      "주행 도전",
+      "missions",
+    ],
+    [
+      "38–45분",
+      "그림과 한 문장으로 설명하기",
+      "탐구 노트에 빛의 길을 그리고 두 높이에서 점이 달라진 까닭을 적으세요.",
+      "탐구 노트",
+      "notes",
+    ],
+  ];
+  steps.forEach(([time, title, desc, label, dest]) => {
+    const row = document.createElement("div");
+    row.className = "step";
+    row.innerHTML =
+      "<div><time>" +
+      time +
+      "</time><br><b>" +
+      title +
+      "</b><p>" +
+      desc +
+      "</p></div><button class='smallbtn'>" +
+      label +
+      "</button>";
+    $("steps").append(row);
+    row.querySelector("button").onclick = () => {
+      $("guide").close();
+      if (dest === "notes") openNotes();
+      else if (dest === "world") {
+        geometry(true);
+        focusWorld();
+      } else activate(dest, true);
+    };
+  });
+  const guideFoot = document.createElement("p");
+  guideFoot.textContent =
+    "모든 거리는 가상 창고에서 계산합니다. 앞쪽 벽 두 면은 안을 볼 수 있도록 숨겼고, 센서는 네 벽을 모두 감지합니다. 3D 거리 그래프는 수평 채널을 보여 줍니다.";
+  guideFoot.className = "explain";
+  $("steps").append(guideFoot);
+  function openDialog(id) {
+    running(false);
+    $(id).showModal();
+  }
+  $("openGuide").onclick = () => openDialog("guide");
+  all("dialog .close").forEach(
+    (b) => (b.onclick = () => b.closest("dialog").close()),
+  );
+  all("dialog").forEach(
+    (d) =>
+      (d.onclick = (e) => {
+        if (e.target === d) {
+          const r = d.getBoundingClientRect();
+          if (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          )
+            d.close();
+        }
+      }),
+  );
+  function safePicture(r) {
+    return (
+      typeof r.picture === "string" &&
+      /^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(r.picture)
+    );
+  }
+  function openNotes() {
+    $("notePredict").textContent =
+      notes.prediction || "턱 높이 실험에서 내 예상을 선택하세요.";
+    $("records").replaceChildren();
+    if (!notes.records.length) {
+      const li = document.createElement("li");
+      li.textContent =
+        "턱 높이 실험에서 관찰 기록을 누르면 그림이 여기에 담깁니다.";
+      $("records").append(li);
+    }
+    for (const record of notes.records) {
+      const li = document.createElement("li");
+      li.textContent = record.text;
+      if (safePicture(record)) {
+        const img = new Image();
+        img.src = record.picture;
+        img.alt = "기록한 빛의 경로";
+        li.append(img);
+      }
+      $("records").append(li);
+    }
+    $("conclusion").value = notes.conclusion;
+    openDialog("notes");
+    drawSketch();
+  }
+  $("openNotes").onclick = openNotes;
+  $("conclusion").oninput = (e) => {
+    notes.conclusion = e.target.value;
+    save();
+  };
+  const sketch = $("sketch"),
+    ink = sketch.getContext("2d");
+  let stroke = null;
+  function drawSketch() {
+    const W = sketch.width,
+      H = sketch.height;
+    ink.clearRect(0, 0, W, H);
+    ink.fillStyle = "#f3f7fa";
+    ink.fillRect(0, 0, W, H);
+    ink.fillStyle = "#a4b7bd";
+    ink.fillRect(18, 99, W - 34, 3);
+    ink.fillStyle = "#66828c";
+    ink.fillRect(44, 64, 6, 35);
+    ink.fillStyle = "#157d78";
+    ink.fillRect(35, 59, 24, 7);
+    ink.fillStyle = "#e6a351";
+    ink.fillRect(W * 0.43, 75, 18, 24);
+    ink.fillStyle = "#889ba8";
+    ink.fillRect(W - 37, 22, 9, 77);
+    ink.fillStyle = "#43556b";
+    ink.font = "13px system-ui";
+    ink.fillText("센서 50 cm", 16, 122);
+    ink.fillText("턱 35 cm", W * 0.43 - 10, 122);
+    ink.fillText("벽", W - 42, 122);
+    ink.strokeStyle = "#205bd0";
+    ink.lineWidth = 3;
+    ink.lineCap = "round";
+    for (const pts of notes.strokes) {
+      if (!pts.length) continue;
+      ink.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const [x, y] = pts[i];
+        if (!i) ink.moveTo(x * W, y * H);
+        else ink.lineTo(x * W, y * H);
+      }
+      ink.stroke();
+    }
+  }
+  function coords(e) {
+    const r = sketch.getBoundingClientRect();
+    return [
+      Lab.clamp((e.clientX - r.left) / r.width, 0, 1),
+      Lab.clamp((e.clientY - r.top) / r.height, 0, 1),
+    ];
+  }
+  sketch.onpointerdown = (e) => {
+    if (stroke) return;
+    sketch.setPointerCapture(e.pointerId);
+    stroke = [coords(e)];
+    notes.strokes.push(stroke);
+    if (notes.strokes.length > 100) notes.strokes.shift();
+  };
+  sketch.onpointermove = (e) => {
+    if (stroke && sketch.hasPointerCapture(e.pointerId)) {
+      stroke.push(coords(e));
+      drawSketch();
+    }
+  };
+  sketch.onlostpointercapture = () => {
+    stroke = null;
+    save();
+  };
+  $("eraseSketch").onclick = () => {
+    notes.strokes = [];
+    drawSketch();
+    save();
+  };
+  $("downloadNote").onclick = () => {
+    const escape = (str) =>
+      String(str).replace(
+        /[&<>"']/g,
+        (ch) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[ch],
+      );
+    drawSketch();
+    const html =
+      '<!doctype html><html lang="ko"><meta charset="utf-8"><title>라이다 탐구 노트</title><style>body{max-width:720px;margin:24px auto;padding:12px;font:16px/1.7 system-ui;color:#18334a}img{display:block;max-width:100%;height:auto}p{white-space:pre-wrap}</style><h1>라이다 탐구 노트</h1><p>브라우저 가상 창고 실험</p><h2>내 예상</h2><p>' +
+      escape(notes.prediction || "기록 없음") +
+      "</p><h2>관찰 기록</h2><ol>" +
+      notes.records
+        .map(
+          (r) =>
+            "<li>" +
+            escape(r.text) +
+            (safePicture(r)
+              ? '<img alt="측정 당시 빛의 경로" src="' + r.picture + '">'
+              : "") +
+            "</li>",
+        )
+        .join("") +
+      '</ol><h2>내가 그린 빛의 길</h2><img alt="빛의 경로 그림" src="' +
+      sketch.toDataURL() +
+      '"><h2>내 설명</h2><p>' +
+      escape(notes.conclusion) +
+      "</p></html>";
+    const url = URL.createObjectURL(
+        new Blob([html], { type: "text/html;charset=utf-8" }),
+      ),
+      a = document.createElement("a");
+    a.href = url;
+    a.download = "라이다-탐구-노트.html";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+  };
+  activate("sensor");
+  sync();
+  measure(false);
+  updateClock();
+  new ResizeObserver(redraw).observe(document.querySelector(".labgrid"));
+  window.addEventListener("resize", redraw);
+})();
+
+</script>
+  </body>
+</html>
