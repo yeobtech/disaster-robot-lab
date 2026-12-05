@@ -33,7 +33,7 @@ const server = http.createServer((req, res) => {
     const lidarAsset = /^lidar-explorer\/(?:index\.html|app\.js|physics\.js|visuals\.js|style\.css|라이다 탐사실\.html)$/.test(name);
     if (
       !["GET", "HEAD"].includes(req.method) ||
-      !(lidarAsset || /^(?:index\.html|downloads\/pi5-ros2-jazzy\.(?:pdf|docx)|github-signup\.html|assets\/github-signup\.pdf|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(name))
+      !(lidarAsset || /^(?:index\.html|downloads\/pi5-ros2-jazzy\.(?:pdf|docx)|so101-manual\.html|github-signup\.html|assets\/github-signup\.pdf|assets\/[a-z-]+\.(?:js|css|svg|webp)|rescue-robot\/README\.md|rescue-robot\/hardware\/bom\/sample\.csv|rescue-robot-starter\.zip)$/.test(name))
     ) {
       res.writeHead(404).end();
       return;

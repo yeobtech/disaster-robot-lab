@@ -300,7 +300,7 @@ function learning(id) {
       "모형에서 부품을 고르고, 그림을 한 장씩 넘기며 작동 원리를 살펴보세요.",
       addBtn("explanations", "기술 설명 작성"),
     ) +
-    '<div class="actions">' + link("learn/jazzy","Pi 5 · ROS 2 첫 통신 실험") + link("learn/controller","우리 보드 · KS5034 살펴보기") + link("learn/policy","우리 팔의 학습 방법 · LeRobot과 ACT") + '</div>' +
+    '<div class="actions"><a class="secondary" href="so101-manual.html">SO-101 로봇팔 운영 매뉴얼</a>' + link("learn/jazzy","Pi 5 · ROS 2 첫 통신 실험") + link("learn/controller","우리 보드 · KS5034 살펴보기") + link("learn/policy","우리 팔의 학습 방법 · LeRobot과 ACT") + '</div>' +
     (id === "policy" ? policyPlan() : id === "controller" ? "<ks-board-lesson></ks-board-lesson>" : explorerMarkup()) + `<div class="section-head"><h2>${icon("book")}그림으로 배우는 원리</h2><label class="filter">분야 <select id="term-filter">${["전체", ...new Set(LAB_TERMS.map((r) => r.category))].map((t) => `<option ${termFilter === t ? "selected" : ""}>${escapeText(t)}</option>`).join("")}</select></label></div><div class="term-grid">${LAB_TERMS.filter(
       (r) => !termFilter || termFilter === "전체" || r.category === termFilter,
     )
